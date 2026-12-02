@@ -39,18 +39,20 @@
   })();
 
   /* ---------- Fig. 1: the path map ---------- */
+  // org/role feed the tooltip; short/roleShort are the labels drawn on the map.
   var ROLES = [
     { id: 'cornell', org: 'Cornell University', role: 'B.S., Plant Sciences', years: '2007–2012', place: 'Ithaca, NY', stream: 'ag', start: 2007.6, end: 2012.4, label: 'above' },
+    { id: 'cornell-cs', target: 'cornell', org: 'Cornell coursework', role: 'MATLAB and engineering', short: 'MATLAB & engineering', roleShort: 'Cornell coursework', years: '2007–2012', place: 'Ithaca, NY', stream: 'ai', start: 2007.6, end: 2012.4, label: 'below', style: 'study' },
     { id: 'cayuga', org: 'Cayuga Medical Center', role: 'Clinical assistant, project team leader', roleShort: 'Clinical project lead', years: '2013–2014', place: 'Ithaca, NY', stream: 'health', start: 2013.1, end: 2014.45, label: 'below' },
     { id: 'southland', org: 'Southland Sod Farms', role: 'Production manager', years: '2014–2016', place: 'Oxnard, CA', stream: 'ag', start: 2014.6, end: 2016.9, label: 'above' },
+    { id: 'sim', org: 'Modeling & simulation', role: 'Studied in 2016; building simulations since', roleShort: 'Studied 2016, building since', years: '2016–now', place: 'Self-directed', stream: 'ai', dy: -54, start: 2016.0, end: null, label: 'above', style: 'dashed' },
     { id: 'lfms', org: 'Low Field Magnetic Stimulation Group', short: 'LFMS Group', role: 'Principal', roleShort: 'Principal · Harvard / McLean', years: '2017–2020', place: 'Harvard · McLean Hospital', stream: 'health', start: 2017.5, end: 2020.0, label: 'above' },
-    { id: 'mit', org: 'MIT coursework', role: 'Data science, probability and machine learning', roleShort: 'Data science & ML', years: '2020–2021', place: 'Self-directed', stream: 'ai', start: 2020.1, end: 2021.0, label: 'below', study: true },
+    { id: 'mit', org: 'MIT coursework', role: 'Data science, probability and machine learning', roleShort: 'Data science & ML', years: '2020–2021', place: 'Self-directed', stream: 'ai', start: 2020.1, end: 2021.0, label: 'below', style: 'study' },
     { id: 'mfh', org: 'Maui Farm and Home', role: 'Owner-operator', years: '2021–now', place: 'Maui, HI', stream: 'ag', start: 2021.0, end: null, label: 'above' },
-    { id: 'coco', org: 'CocoWireless', role: 'Founder, principal AI/ML engineer', roleShort: 'Founder · AI/ML', years: '2023–now', place: 'Maui, HI', stream: 'ai', dy: -17, start: 2023.6, end: null, label: 'above' },
-    { id: 'libr', org: 'Laureate Institute for Brain Research', role: 'Consultant', years: '2024–now', place: 'Tulsa, OK · remote', stream: 'health', dy: -14, start: 2024.45, end: null, label: 'above' },
-    { id: 'bluedot', org: 'The Blue Dot', role: 'Consultant, engineering lead', years: '2025–now', place: 'Maui, HI', stream: 'ai', dy: 0, start: 2025.0, end: null, label: 'left' },
-    { id: 'max', org: 'The Max Foundation', role: 'Consultant, Data Solutions', roleShort: 'Data Solutions', years: '2025–now', place: 'Remote', stream: 'health', dy: 14, start: 2025.3, end: null, label: 'below' },
-    { id: 'edi', org: 'EDI Holdings · GPS', role: 'Co-founder & inventor', years: '2025–now', place: 'Denver, CO · remote', stream: 'ai', dy: 17, start: 2025.35, end: null, label: 'below' }
+    { id: 'coco', org: 'CocoWireless', role: 'Founder, principal AI/ML engineer', years: '2023–now', place: 'Maui, HI', stream: 'ai', dy: -20, start: 2023.6, end: null, label: 'left' },
+    { id: 'libr', org: 'Laureate Institute for Brain Research', role: 'Consultant', years: '2024–now', place: 'Tulsa, OK · remote', stream: 'health', start: 2024.45, end: null, label: 'above' },
+    { id: 'bluedot', org: 'The Blue Dot AI', role: 'Consultant, engineering lead', years: '2025–now', place: 'Maui, HI', stream: 'ai', start: 2025.0, end: null, label: 'left' },
+    { id: 'edi', org: 'EDI Holdings · GPS', role: 'Co-founder & inventor', years: '2025–now', place: 'Denver, CO · remote', stream: 'ai', dy: 20, start: 2025.35, end: null, label: 'below' }
   ];
 
   function goToRole(id) {
@@ -83,15 +85,15 @@
     }
 
     var today = new Date();
-    var start = new Date(today.getFullYear(), 0, 1);
-    var NOW = Math.max(2026.92, today.getFullYear() + (today - start) / (365.25 * 864e5));
+    var yearStart = new Date(today.getFullYear(), 0, 1);
+    var NOW = Math.max(2026.92, today.getFullYear() + (today - yearStart) / (365.25 * 864e5));
     var T0 = 2007.4, TAU = 4, X0 = 168, X1 = 1068;
     var K = Math.log(1 + (NOW - T0) / TAU);
     function x(yr) { return X1 - (X1 - X0) * Math.log(1 + Math.max(0, NOW - yr) / TAU) / K; }
     function f(n) { return Math.round(n * 10) / 10; }
-    var LANES = [['health', 76, 'HEALTH & NEURO'], ['ag', 158, 'AGRICULTURE'], ['ai', 240, 'AI & SOFTWARE']];
-    var laneY = { health: 76, ag: 158, ai: 240 };
-    var TY = 158;
+    var LANES = [['health', 72, 'HEALTH & NEURO'], ['ag', 152, 'AGRICULTURE'], ['ai', 258, 'AI & SOFTWARE']];
+    var laneY = { health: 72, ag: 152, ai: 258 };
+    var TY = 170, RY = 338;
     var END_ACTIVE = x(NOW - 0.5);
     var byId = {};
     ROLES.forEach(function (r) { byId[r.id] = r; });
@@ -100,11 +102,14 @@
       var dx = x2 - x1;
       return 'M' + f(x1) + ' ' + y1 + 'C' + f(x1 + dx * 0.55) + ' ' + y1 + ' ' + f(x2 - dx * 0.55) + ' ' + y2 + ' ' + f(x2) + ' ' + y2;
     }
+    function lineClass(r) {
+      return 'pm-line ' + r.stream + (r.style === 'study' ? ' is-study' : '') + (r.style === 'dashed' ? ' is-dashed' : '');
+    }
 
     // Time slices, as GPS draws them: translucent discs seen edge-on.
     var slices = node('g', { 'class': 'pm-slices' }, svg);
     [2012.7, 2020.5, 2025.15].forEach(function (yr) {
-      node('ellipse', { 'class': 'pm-slice', cx: f(x(yr)), cy: 158, rx: 10, ry: 132 }, slices);
+      node('ellipse', { 'class': 'pm-slice', cx: f(x(yr)), cy: 178, rx: 10, ry: 150 }, slices);
     });
 
     var lanes = node('g', { 'class': 'pm-lanes' }, svg);
@@ -114,7 +119,6 @@
       node('text', { 'class': 'pm-lane-label', x: 30, y: l[1] + 3.5 }, lanes, l[2]);
     });
 
-    var RY = 306;
     var ruler = node('g', { 'class': 'pm-ruler' }, svg);
     node('line', { 'class': 'pm-axis', x1: X0, x2: X1, y1: RY, y2: RY }, ruler);
     var labeled = [2008, 2010, 2012, 2014, 2016, 2018, 2020, 2022, 2024, 2025, 2026];
@@ -127,11 +131,13 @@
     node('text', { 'class': 'pm-tick-label pm-tick-today', x: X1, y: RY + 19, 'text-anchor': 'middle' }, ruler, 'TODAY');
 
     var links = node('g', { 'class': 'pm-links' }, svg);
+    // The study thread: one dotted line of technical learning, from Cornell to MIT.
+    node('path', { 'class': 'pm-line ai is-study pm-thread', d: 'M' + f(x(2012.4)) + ' ' + laneY.ai + 'H' + f(x(2020.1)) }, links);
     [['cornell', 'cayuga'], ['cayuga', 'southland'], ['southland', 'lfms'], ['lfms', 'mit'], ['mit', 'mfh']].forEach(function (p) {
       var a = byId[p[0]], b = byId[p[1]];
       node('path', { 'class': 'pm-conn', d: curve(x(a.end), yOf(a), x(b.start), yOf(b)) }, links);
     });
-    [['mfh', 2023.25, 'coco'], ['coco', 2024.75, 'bluedot']].forEach(function (p) {
+    [['southland', 2015.3, 'sim'], ['mfh', 2023.25, 'coco'], ['coco', 2024.75, 'bluedot']].forEach(function (p) {
       var a = byId[p[0]], b = byId[p[2]];
       node('path', { 'class': 'pm-conn', d: curve(x(p[1]), yOf(a), x(b.start), yOf(b)) }, links);
     });
@@ -146,9 +152,10 @@
       var xs = x(r.start);
       var xe = r.end === null ? END_ACTIVE : x(r.end);
       var d = 'M' + f(xs) + ' ' + y + 'H' + f(xe);
-      var a = node('a', { 'class': 'pm-seg', href: '#role-' + r.id, 'data-id': r.id, 'aria-label': r.org + ', ' + r.role + ', ' + r.years }, segs);
+      var target = r.target || r.id;
+      var a = node('a', { 'class': 'pm-seg', href: '#role-' + target, 'data-id': r.id, 'aria-label': r.org + ', ' + r.role + ', ' + r.years }, segs);
       node('path', { 'class': 'pm-hit', d: d }, a);
-      node('path', { 'class': 'pm-line ' + r.stream + (r.study ? ' is-study' : ''), d: d }, a);
+      node('path', { 'class': lineClass(r), d: d }, a);
       node('circle', { 'class': 'pm-start ' + r.stream, cx: f(xs), cy: y, r: 4.5 }, a);
       if (r.label === 'left') {
         node('text', { 'class': 'pm-org', x: f(xs - 11), y: y + 4.5, 'text-anchor': 'end' }, a, r.short || r.org);
@@ -230,7 +237,8 @@
       if (!seg) return;
       e.preventDefault();
       deactivate();
-      goToRole(seg.getAttribute('data-id'));
+      var r = byId[seg.getAttribute('data-id')];
+      goToRole(r.target || r.id);
     });
   })();
 
@@ -289,67 +297,75 @@
     syncButton();
   })();
 
-  /* ---------- Fig. 3: one map, three looks ---------- */
-  (function initLooks() {
-    var img = document.getElementById('look-img');
-    var note = document.getElementById('look-note');
-    var tabs = Array.prototype.slice.call(document.querySelectorAll('.seg__btn[data-look]'));
-    if (!img || !tabs.length) return;
-    var LOOKS = {
-      editorial: {
-        light: 'assets/img/gps/ui-editorial-light.webp', dark: 'assets/img/gps/ui-editorial-dark.webp',
-        note: 'Editorial: an information graphic. Heavier lines, outcomes named large, time read off translucent slices and a ruler.',
-        alt: 'The GPS 3D map in its Editorial look, with the look and theme switches in the side panel'
-      },
-      drafting: {
-        light: 'assets/img/gps/ui-drafting-light.webp', dark: 'assets/img/gps/ui-drafting-dark.webp',
-        note: 'Drafting: a technical drawing. Ink on paper, red only for the critical path and what is overdue, dashed hidden edges and a dot-grid floor.',
-        alt: 'The GPS 3D map in its Drafting look: a technical drawing of the plan'
-      },
-      scifi: {
-        light: 'assets/img/gps/ui-scifi-dark.webp', dark: 'assets/img/gps/ui-scifi-dark.webp',
-        note: 'Sci-fi: light on black. Each stream glows in its own color, with pulses drifting toward their goals.',
-        alt: 'The GPS 3D map in its Sci-fi look: glowing streams on black'
-      }
-    };
-    var current = 'editorial';
-    function show(look) {
-      var spec = LOOKS[look];
-      var src = spec[resolvedTheme()];
-      note.textContent = spec.note;
-      if (img.getAttribute('src') === src) return;
-      img.classList.add('is-swapping');
-      var pre = new Image();
-      pre.onload = pre.onerror = function () {
-        img.src = src;
-        img.alt = spec.alt;
-        img.classList.remove('is-swapping');
-      };
-      pre.src = src;
+  /* ---------- Lab: the music-stack info-graphic (drawn, not a screenshot) ---------- */
+  (function initMusicArt() {
+    var svg = document.getElementById('music-art');
+    if (!svg) return;
+    var NS = 'http://www.w3.org/2000/svg';
+    function add(name, attrs, text, parent) {
+      var n = document.createElementNS(NS, name);
+      for (var k in attrs) n.setAttribute(k, attrs[k]);
+      if (text) n.textContent = text;
+      (parent || svg).appendChild(n);
+      return n;
     }
-    function select(tab, focus) {
-      tabs.forEach(function (t) {
-        var on = t === tab;
-        t.setAttribute('aria-selected', on ? 'true' : 'false');
-        t.tabIndex = on ? 0 : -1;
-      });
-      if (focus) tab.focus();
-      current = tab.getAttribute('data-look');
-      show(current);
+    var L = 62, R = 460;
+    add('text', { 'class': 'art-label', x: 20, y: 22 }, 'voice memo · 1:14');
+    add('text', { 'class': 'art-label', x: R, y: 22, 'text-anchor': 'end' }, 'practice room →');
+    // Waveform
+    var g = add('g', { 'class': 'art-wave' });
+    for (var i = 0, xw = 20; xw <= R; i++, xw += 4) {
+      var t = i / 110;
+      var env = 0.35 + 0.65 * Math.pow(Math.sin(Math.PI * Math.min(1, t * 1.05)), 0.6) * (t > 0.4 && t < 0.62 || t > 0.82 ? 1 : 0.72);
+      var amp = 3 + 15 * env * (0.55 + 0.45 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.37)));
+      add('rect', { x: xw, y: (54 - amp).toFixed(1), width: 2.2, height: (amp * 2).toFixed(1), rx: 1 }, null, g);
     }
-    tabs.forEach(function (tab, i) {
-      tab.addEventListener('click', function () { select(tab); });
-      tab.addEventListener('keydown', function (e) {
-        var j = null;
-        if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
-        if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
-        if (e.key === 'Home') j = 0;
-        if (e.key === 'End') j = tabs.length - 1;
-        if (j !== null) { e.preventDefault(); select(tabs[j], true); }
-      });
+    // Sections
+    var secs = [['intro', 20, 74], ['verse', 74, 200], ['chorus', 200, 300], ['verse', 300, 380], ['chorus', 380, R]];
+    secs.forEach(function (s) {
+      add('rect', { 'class': 'art-sec' + (s[0] === 'chorus' ? ' is-chorus' : ''), x: s[1], y: 82, width: s[2] - s[1] - 2, height: 13, rx: 2 });
+      add('text', { 'class': 'art-sec-label', x: s[1] + 5, y: 91.5 }, s[0]);
     });
-    onTheme(function () { show(current); });
-    show(current);
+    // Loop bracket and playhead
+    add('path', { 'class': 'art-accent art-thin', d: 'M200 33V27H298V33' });
+    add('text', { 'class': 'art-loop-label', x: 249, y: 22, 'text-anchor': 'middle' }, 'loop · 0.75×');
+    // Stems
+    var stems = [['vox', 'stem-vox', [[86, 150], [160, 196], [206, 290], [312, 372], [388, 452]]],
+                 ['gtr', 'stem-gtr', [[62, 196], [200, 298], [300, 378], [380, 460]]],
+                 ['bass', 'stem-bass', [[120, 196], [200, 298], [330, 378], [380, 460]]]];
+    stems.forEach(function (st, k) {
+      var y = 106 + k * 15;
+      add('text', { 'class': 'art-label', x: 20, y: y + 7.5 }, st[0]);
+      st[2].forEach(function (seg) { add('rect', { 'class': 'stem ' + st[1], x: seg[0], y: y, width: seg[1] - seg[0], height: 8, rx: 2 }); });
+    });
+    // Chords
+    add('text', { 'class': 'art-label', x: 20, y: 167 }, 'chords');
+    var chords = ['G', 'D/F#', 'Em7', 'Cadd9', 'G', 'D', 'C', 'G'];
+    var cw = (R - L) / chords.length;
+    chords.forEach(function (c, k) {
+      add('rect', { 'class': 'art-chord', x: (L + k * cw).toFixed(1), y: 156, width: (cw - 3).toFixed(1), height: 18, rx: 2 });
+      add('text', { 'class': 'art-chord-label', x: (L + k * cw + 6).toFixed(1), y: 168.5 }, c);
+    });
+    // Staff and melody
+    add('text', { 'class': 'art-label', x: 20, y: 212 }, 'score');
+    for (var l = 0; l < 5; l++) add('path', { 'class': 'art-staff', d: 'M' + L + ' ' + (194 + l * 8) + 'H' + R });
+    var melody = [3, 4, 5, 5, 4, 2, 3, 6, 7, 6, 5, 4, 5, 3, 2, 4, 5, 6, 5, 3];
+    melody.forEach(function (step, k) {
+      var nx = L + 14 + k * ((R - L - 24) / (melody.length - 1));
+      var ny = 226 - step * 4;
+      add('ellipse', { 'class': 'art-note', cx: nx.toFixed(1), cy: ny, rx: 4.2, ry: 3, transform: 'rotate(-20 ' + nx.toFixed(1) + ' ' + ny + ')' });
+      add('path', { 'class': 'art-note-stem', d: 'M' + (nx + 3.8).toFixed(1) + ' ' + ny + 'V' + (ny - 18) });
+    });
+    // Synced lyrics, abstracted as word marks
+    add('text', { 'class': 'art-label', x: 20, y: 254 }, 'lyrics');
+    var wx = L;
+    [22, 14, 30, 18, 26, 12, 34, 20, 16, 28, 22, 18, 30, 14].forEach(function (w, k) {
+      add('rect', { 'class': 'art-word' + (k === 5 ? ' is-now' : ''), x: wx, y: 247, width: w, height: 7, rx: 3.5 });
+      wx += w + 6;
+    });
+    add('path', { 'class': 'art-playhead', d: 'M236 34V262' });
+    add('path', { 'class': 'art-playhead-cap', d: 'M231 30h10l-5 6z' });
+    add('text', { 'class': 'art-label', x: 20, y: 286 }, 'chords · tab · score · stems · synced lyrics · runs on-device');
   })();
 
   /* ---------- Lab filters ---------- */
