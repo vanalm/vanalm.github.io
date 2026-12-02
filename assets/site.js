@@ -51,8 +51,8 @@
     { id: 'mit', org: 'MIT coursework', role: 'Data science, probability and machine learning', roleShort: 'Data science & ML', years: '2020–2021', place: 'Self-directed', stream: 'ai', start: 2020.1, end: 2021.0, label: 'below', style: 'study' },
     { id: 'mfh', org: 'Maui Farm and Home', role: 'Owner-operator', years: '2021–now', place: 'Maui, HI', stream: 'ag', start: 2021.0, end: null, label: 'above' },
     { id: 'coco', org: 'CocoWireless', role: 'Founder, principal AI/ML engineer', roleShort: 'Founder · AI/ML', years: '2023–now', place: 'Maui, HI', stream: 'ai', dy: -20, start: 2023.6, end: null, label: 'above' },
-    { id: 'libr', org: 'Laureate Institute for Brain Research', vShort: 'Laureate Institute', role: 'Consultant', vRole: 'Consultant · brain research', years: '2024–now', place: 'Tulsa, OK · remote', stream: 'health', start: 2024.45, end: null, label: 'above' },
-    { id: 'bluedot', org: 'The Blue Dot AI', role: 'Consultant, engineering lead', years: '2025–now', place: 'Hawaiʻi', stream: 'ai', start: 2025.0, end: null, label: 'left' },
+    { id: 'libr', org: 'Laureate Institute for Brain Research', vShort: 'Laureate Institute', role: 'AI consultant', vRole: 'AI consultant · neuroscience', years: '2024–now', place: 'Tulsa, OK · remote', stream: 'health', start: 2024.45, end: null, label: 'above' },
+    { id: 'bluedot', org: 'The Blue Dot AI', role: 'AI consultant, engineering lead', years: '2025–now', place: 'Hawaiʻi', stream: 'ai', start: 2025.0, end: null, label: 'left' },
     { id: 'edi', org: 'EDI Holdings · GPS', role: 'Co-founder & inventor', years: '2025–now', place: 'Denver, CO · remote', stream: 'ai', dy: 20, start: 2025.35, end: null, label: 'below' }
   ];
 
