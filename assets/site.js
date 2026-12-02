@@ -45,11 +45,11 @@
     { id: 'cornell-cs', target: 'cornell', org: 'Cornell coursework', role: 'MATLAB and engineering', short: 'MATLAB & engineering', roleShort: 'Cornell coursework', years: '2007–2012', place: 'Ithaca, NY', stream: 'ai', start: 2007.6, end: 2012.4, label: 'below', style: 'study' },
     { id: 'cayuga', org: 'Cayuga Medical Center', role: 'Clinical assistant, project team leader', roleShort: 'Clinical project lead', years: '2013–2014', place: 'Ithaca, NY', stream: 'health', start: 2013.1, end: 2014.45, label: 'below' },
     { id: 'southland', org: 'Southland Sod Farms', role: 'Production manager', years: '2014–2016', place: 'Oxnard, CA', stream: 'ag', start: 2014.6, end: 2016.9, label: 'above' },
-    { id: 'sim', org: 'Modeling & simulation', role: 'Studied in 2016; building simulations since', roleShort: 'Studied 2016, building since', years: '2016–now', place: 'Self-directed', stream: 'ai', dy: -54, start: 2016.0, end: null, label: 'above', style: 'dashed' },
+    { id: 'sim', org: 'Modeling & simulation', role: 'Studied in 2016; built simulations in MATLAB that led into MIT coursework and AI', roleShort: 'MATLAB, 2016–2020', years: '2016–2020', place: 'Self-directed', stream: 'ai', dy: -54, start: 2016.0, end: 2019.8, label: 'above', style: 'dashed' },
     { id: 'lfms', org: 'Low Field Magnetic Stimulation Group', short: 'LFMS Group', role: 'Principal', roleShort: 'Principal · Harvard / McLean', years: '2017–2020', place: 'Harvard · McLean Hospital', stream: 'health', start: 2017.5, end: 2020.0, label: 'above' },
     { id: 'mit', org: 'MIT coursework', role: 'Data science, probability and machine learning', roleShort: 'Data science & ML', years: '2020–2021', place: 'Self-directed', stream: 'ai', start: 2020.1, end: 2021.0, label: 'below', style: 'study' },
     { id: 'mfh', org: 'Maui Farm and Home', role: 'Owner-operator', years: '2021–now', place: 'Maui, HI', stream: 'ag', start: 2021.0, end: null, label: 'above' },
-    { id: 'coco', org: 'CocoWireless', role: 'Founder, principal AI/ML engineer', years: '2023–now', place: 'Maui, HI', stream: 'ai', dy: -20, start: 2023.6, end: null, label: 'left' },
+    { id: 'coco', org: 'CocoWireless', role: 'Founder, principal AI/ML engineer', roleShort: 'Founder · AI/ML', years: '2023–now', place: 'Maui, HI', stream: 'ai', dy: -20, start: 2023.6, end: null, label: 'above' },
     { id: 'libr', org: 'Laureate Institute for Brain Research', role: 'Consultant', years: '2024–now', place: 'Tulsa, OK · remote', stream: 'health', start: 2024.45, end: null, label: 'above' },
     { id: 'bluedot', org: 'The Blue Dot AI', role: 'Consultant, engineering lead', years: '2025–now', place: 'Maui, HI', stream: 'ai', start: 2025.0, end: null, label: 'left' },
     { id: 'edi', org: 'EDI Holdings · GPS', role: 'Co-founder & inventor', years: '2025–now', place: 'Denver, CO · remote', stream: 'ai', dy: 20, start: 2025.35, end: null, label: 'below' }
@@ -133,10 +133,12 @@
     var links = node('g', { 'class': 'pm-links' }, svg);
     // The study thread: one dotted line of technical learning, from Cornell to MIT.
     node('path', { 'class': 'pm-line ai is-study pm-thread', d: 'M' + f(x(2012.4)) + ' ' + laneY.ai + 'H' + f(x(2020.1)) }, links);
-    [['cornell', 'cayuga'], ['cayuga', 'southland'], ['southland', 'lfms'], ['lfms', 'mit'], ['mit', 'mfh']].forEach(function (p) {
+    [['cornell', 'cayuga'], ['cayuga', 'southland'], ['southland', 'lfms'], ['lfms', 'mit'], ['sim', 'mit'], ['mit', 'mfh']].forEach(function (p) {
       var a = byId[p[0]], b = byId[p[1]];
       node('path', { 'class': 'pm-conn', d: curve(x(a.end), yOf(a), x(b.start), yOf(b)) }, links);
     });
+    // MIT carries on into the AI work: a dashed continuation into CocoWireless.
+    node('path', { 'class': 'pm-line ai is-dashed pm-thread', d: curve(x(byId.mit.end), yOf(byId.mit), x(byId.coco.start), yOf(byId.coco)) }, links);
     [['southland', 2015.3, 'sim'], ['mfh', 2023.25, 'coco'], ['coco', 2024.75, 'bluedot']].forEach(function (p) {
       var a = byId[p[0]], b = byId[p[2]];
       node('path', { 'class': 'pm-conn', d: curve(x(p[1]), yOf(a), x(b.start), yOf(b)) }, links);
