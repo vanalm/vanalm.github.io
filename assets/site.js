@@ -39,8 +39,7 @@
   })();
 
   /* ---------- Fig. 1: the path map ---------- */
-  // org/role feed the tooltip; short/roleShort are the labels drawn on the map;
-  // vShort/vRole replace them where the tall (phone) map has less room.
+  // org/role feed the tooltip; short/roleShort are the labels drawn on the map.
   var ROLES = [
     { id: 'cornell', org: 'Cornell University', role: 'B.S., Plant Sciences', years: '2007–2012', place: 'Ithaca, NY', stream: 'ag', start: 2007.6, end: 2012.4, label: 'above' },
     { id: 'cornell-cs', target: 'cornell', org: 'Cornell coursework', role: 'MATLAB and engineering', short: 'MATLAB & engineering', roleShort: 'Cornell coursework', years: '2007–2012', place: 'Ithaca, NY', stream: 'ai', start: 2007.6, end: 2012.4, label: 'below', style: 'study' },
@@ -51,7 +50,7 @@
     { id: 'mit', org: 'MIT coursework', role: 'Data science, probability and machine learning', roleShort: 'Data science & ML', years: '2020–2021', place: 'Self-directed', stream: 'ai', start: 2020.1, end: 2021.0, label: 'below', style: 'study' },
     { id: 'mfh', org: 'Maui Farm and Home', role: 'Owner-operator', years: '2021–now', place: 'Maui, HI', stream: 'ag', start: 2021.0, end: null, label: 'above' },
     { id: 'coco', org: 'CocoWireless', role: 'Founder, principal AI/ML engineer', roleShort: 'Founder · AI/ML', years: '2023–now', place: 'Maui, HI', stream: 'ai', dy: -20, start: 2023.6, end: null, label: 'above' },
-    { id: 'libr', org: 'Laureate Institute for Brain Research', vShort: 'Laureate Institute', role: 'AI consultant', vRole: 'AI consultant · neuroscience', years: '2024–now', place: 'Tulsa, OK · remote', stream: 'health', start: 2024.45, end: null, label: 'above' },
+    { id: 'libr', org: 'Laureate Institute for Brain Research', role: 'AI consultant', years: '2024–now', place: 'Tulsa, OK · remote', stream: 'health', start: 2024.45, end: null, label: 'above' },
     { id: 'bluedot', org: 'The Blue Dot AI', role: 'AI consultant, engineering lead', years: '2025–now', place: 'Hawaiʻi', stream: 'ai', start: 2025.0, end: null, label: 'left' },
     { id: 'edi', org: 'EDI Holdings · GPS', role: 'Co-founder & inventor', years: '2025–now', place: 'Denver, CO · remote', stream: 'ai', dy: 20, start: 2025.35, end: null, label: 'below' }
   ];
@@ -77,10 +76,6 @@
     var scroller = fig.querySelector('.pathmap__scroll');
     var tip = fig.querySelector('.pathmap__tip');
     var NS = 'http://www.w3.org/2000/svg';
-    // The wide map needs about 900px to stay legible. Narrower than that (phones,
-    // tablets held upright) it is drawn tall instead: time runs down the page.
-    var TALL_BELOW = 900;
-    var TALL_MAX = 600;
 
     function node(name, attrs, parent, text) {
       var n = document.createElementNS(NS, name);
@@ -89,259 +84,107 @@
       if (parent) parent.appendChild(n);
       return n;
     }
-    function f(n) { return Math.round(n * 10) / 10; }
 
     var today = new Date();
     var yearStart = new Date(today.getFullYear(), 0, 1);
     var NOW = Math.max(2026.92, today.getFullYear() + (today - yearStart) / (365.25 * 864e5));
-    var T0 = 2007.4, TAU = 4;
+    var T0 = 2007.4, TAU = 4, X0 = 168, X1 = 1068;
     var K = Math.log(1 + (NOW - T0) / TAU);
-    // Position along the ruler: 0 at its start, 1 today. Recent years get more room.
-    function u(yr) { return 1 - Math.log(1 + Math.max(0, NOW - yr) / TAU) / K; }
+    function x(yr) { return X1 - (X1 - X0) * Math.log(1 + Math.max(0, NOW - yr) / TAU) / K; }
+    function f(n) { return Math.round(n * 10) / 10; }
+    var LANES = [['health', 72, 'HEALTH & NEURO'], ['ag', 152, 'AGRICULTURE'], ['ai', 258, 'AI & SOFTWARE']];
+    var laneY = { health: 72, ag: 152, ai: 258 };
+    var TY = 170, RY = 338;
+    var END_ACTIVE = x(NOW - 0.5);
     var byId = {};
     ROLES.forEach(function (r) { byId[r.id] = r; });
-    var LINKS = [['cornell', 'cayuga'], ['cayuga', 'southland'], ['southland', 'lfms'], ['lfms', 'mit'], ['sim', 'mit'], ['mit', 'mfh']];
-    var BRANCHES = [['southland', 2015.3, 'sim'], ['mfh', 2023.25, 'coco'], ['coco', 2024.75, 'bluedot']];
-    var SLICES = [2012.7, 2020.5, 2025.15];
-    var LANES = [['health', 'HEALTH & NEURO'], ['ag', 'AGRICULTURE'], ['ai', 'AI & SOFTWARE']];
-    var LABELED = [2008, 2010, 2012, 2014, 2016, 2018, 2020, 2022, 2024, 2025, 2026];
-    var stamp = today.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).toUpperCase();
-
+    function yOf(r) { return laneY[r.stream] + (r.dy || 0); }
+    function curve(x1, y1, x2, y2) {
+      var dx = x2 - x1;
+      return 'M' + f(x1) + ' ' + y1 + 'C' + f(x1 + dx * 0.55) + ' ' + y1 + ' ' + f(x2 - dx * 0.55) + ' ' + y2 + ' ' + f(x2) + ' ' + y2;
+    }
     function lineClass(r) {
       return 'pm-line ' + r.stream + (r.style === 'study' ? ' is-study' : '') + (r.style === 'dashed' ? ' is-dashed' : '');
     }
-    // Smooth links: level at both ends for the wide map (h), upright for the tall one (v).
-    function hcurve(x1, y1, x2, y2) {
-      var dx = x2 - x1;
-      return 'M' + f(x1) + ' ' + f(y1) + 'C' + f(x1 + dx * 0.55) + ' ' + f(y1) + ' ' + f(x2 - dx * 0.55) + ' ' + f(y2) + ' ' + f(x2) + ' ' + f(y2);
+
+    // Time slices, as GPS draws them: translucent discs seen edge-on.
+    var slices = node('g', { 'class': 'pm-slices' }, svg);
+    [2012.7, 2020.5, 2025.15].forEach(function (yr) {
+      node('ellipse', { 'class': 'pm-slice', cx: f(x(yr)), cy: 178, rx: 10, ry: 150 }, slices);
+    });
+
+    var lanes = node('g', { 'class': 'pm-lanes' }, svg);
+    LANES.forEach(function (l) {
+      node('line', { 'class': 'pm-lane', x1: X0 - 12, x2: X1 - 16, y1: l[1], y2: l[1] }, lanes);
+      node('circle', { 'class': 'pm-lane-dot ' + l[0], cx: 18, cy: l[1], r: 4 }, lanes);
+      node('text', { 'class': 'pm-lane-label', x: 30, y: l[1] + 3.5 }, lanes, l[2]);
+    });
+
+    var ruler = node('g', { 'class': 'pm-ruler' }, svg);
+    node('line', { 'class': 'pm-axis', x1: X0, x2: X1, y1: RY, y2: RY }, ruler);
+    var labeled = [2008, 2010, 2012, 2014, 2016, 2018, 2020, 2022, 2024, 2025, 2026];
+    for (var yr = 2008; yr <= Math.floor(NOW); yr++) {
+      var on = labeled.indexOf(yr) !== -1 || yr > 2026;
+      node('line', { 'class': 'pm-tick', x1: f(x(yr)), x2: f(x(yr)), y1: RY, y2: RY + (on ? 6 : 3) }, ruler);
+      if (on && NOW - yr > 0.35) node('text', { 'class': 'pm-tick-label', x: f(x(yr)), y: RY + 19, 'text-anchor': 'middle' }, ruler, String(yr));
     }
-    function vcurve(x1, y1, x2, y2) {
-      var dy = y2 - y1;
-      return 'M' + f(x1) + ' ' + f(y1) + 'C' + f(x1) + ' ' + f(y1 + dy * 0.55) + ' ' + f(x2) + ' ' + f(y2 - dy * 0.55) + ' ' + f(x2) + ' ' + f(y2);
-    }
-    function segment(r, parent) {
-      return node('a', { 'class': 'pm-seg', href: '#role-' + (r.target || r.id), 'data-id': r.id, 'aria-label': r.org + ', ' + r.role + ', ' + r.years }, parent);
-    }
+    node('line', { 'class': 'pm-tick', x1: X1, x2: X1, y1: RY - 4, y2: RY + 8 }, ruler);
+    node('text', { 'class': 'pm-tick-label pm-tick-today', x: X1, y: RY + 19, 'text-anchor': 'middle' }, ruler, 'TODAY');
+
+    var links = node('g', { 'class': 'pm-links' }, svg);
+    // The study thread: one dotted line of technical learning, from Cornell to MIT.
+    node('path', { 'class': 'pm-line ai is-study pm-thread', d: 'M' + f(x(2012.4)) + ' ' + laneY.ai + 'H' + f(x(2020.1)) }, links);
+    [['cornell', 'cayuga'], ['cayuga', 'southland'], ['southland', 'lfms'], ['lfms', 'mit'], ['sim', 'mit'], ['mit', 'mfh']].forEach(function (p) {
+      var a = byId[p[0]], b = byId[p[1]];
+      node('path', { 'class': 'pm-conn', d: curve(x(a.end), yOf(a), x(b.start), yOf(b)) }, links);
+    });
+    // MIT carries on into the AI work: a dashed continuation into CocoWireless.
+    node('path', { 'class': 'pm-line ai is-dashed pm-thread', d: curve(x(byId.mit.end), yOf(byId.mit), x(byId.coco.start), yOf(byId.coco)) }, links);
+    [['southland', 2015.3, 'sim'], ['mfh', 2023.25, 'coco'], ['coco', 2024.75, 'bluedot']].forEach(function (p) {
+      var a = byId[p[0]], b = byId[p[2]];
+      node('path', { 'class': 'pm-conn', d: curve(x(p[1]), yOf(a), x(b.start), yOf(b)) }, links);
+    });
+    ROLES.forEach(function (r) {
+      if (r.end !== null) return;
+      node('path', { 'class': 'pm-conv ' + r.stream, d: curve(END_ACTIVE, yOf(r), X1 - 11, TY) }, links);
+    });
+
+    var segs = node('g', { 'class': 'pm-segs' }, svg);
+    ROLES.forEach(function (r) {
+      var y = yOf(r);
+      var xs = x(r.start);
+      var xe = r.end === null ? END_ACTIVE : x(r.end);
+      var d = 'M' + f(xs) + ' ' + y + 'H' + f(xe);
+      var target = r.target || r.id;
+      var a = node('a', { 'class': 'pm-seg', href: '#role-' + target, 'data-id': r.id, 'aria-label': r.org + ', ' + r.role + ', ' + r.years }, segs);
+      node('path', { 'class': 'pm-hit', d: d }, a);
+      node('path', { 'class': lineClass(r), d: d }, a);
+      node('circle', { 'class': 'pm-start ' + r.stream, cx: f(xs), cy: y, r: 4.5 }, a);
+      if (r.label === 'left') {
+        node('text', { 'class': 'pm-org', x: f(xs - 11), y: y + 4.5, 'text-anchor': 'end' }, a, r.short || r.org);
+      } else {
+        var above = r.label === 'above';
+        node('text', { 'class': 'pm-org', x: f(xs - 3), y: above ? y - 25 : y + 22 }, a, r.short || r.org);
+        node('text', { 'class': 'pm-role', x: f(xs - 3), y: above ? y - 12 : y + 35 }, a, r.roleShort || r.role);
+      }
+    });
+
     // Today: the datum mark GPS uses for "now".
-    function todayMark(parent, x, y) {
-      var td = node('g', { 'class': 'pm-today' }, parent);
-      node('circle', { 'class': 'pm-today-ring', cx: x, cy: y, r: 10 }, td);
-      node('circle', { 'class': 'pm-today-disc', cx: x, cy: y, r: 4.2 }, td);
-      [[0, -1], [0, 1], [-1, 0], [1, 0]].forEach(function (v) {
-        node('line', { 'class': 'pm-today-tick', x1: x + v[0] * 13, y1: y + v[1] * 13, x2: x + v[0] * 18, y2: y + v[1] * 18 }, td);
-      });
-      node('text', { 'class': 'pm-today-label', x: x + 25, y: y - 2 }, td, 'Today');
-      node('text', { 'class': 'pm-today-date', x: x + 26, y: y + 13 }, td, stamp);
-      return td;
-    }
-
-    /* The wide map: three lanes left to right, converging on today at the right. */
-    function drawWide(root) {
-      var X0 = 168, X1 = 1068, TY = 170, RY = 338;
-      var laneY = { health: 72, ag: 152, ai: 258 };
-      function x(yr) { return X0 + (X1 - X0) * u(yr); }
-      function y(r) { return laneY[r.stream] + (r.dy || 0); }
-      var END = x(NOW - 0.5);
-      svg.setAttribute('viewBox', '0 0 1200 372');
-
-      // Time slices, as GPS draws them: translucent discs seen edge-on.
-      var slices = node('g', { 'class': 'pm-slices' }, root);
-      SLICES.forEach(function (yr) {
-        node('ellipse', { 'class': 'pm-slice', cx: f(x(yr)), cy: 178, rx: 10, ry: 150 }, slices);
-      });
-
-      var lanes = node('g', { 'class': 'pm-lanes' }, root);
-      LANES.forEach(function (l) {
-        var ly = laneY[l[0]];
-        node('line', { 'class': 'pm-lane', x1: X0 - 12, x2: X1 - 16, y1: ly, y2: ly }, lanes);
-        node('circle', { 'class': 'pm-lane-dot ' + l[0], cx: 18, cy: ly, r: 4 }, lanes);
-        node('text', { 'class': 'pm-lane-label', x: 30, y: ly + 3.5 }, lanes, l[1]);
-      });
-
-      var ruler = node('g', { 'class': 'pm-ruler' }, root);
-      node('line', { 'class': 'pm-axis', x1: X0, x2: X1, y1: RY, y2: RY }, ruler);
-      for (var yr = 2008; yr <= Math.floor(NOW); yr++) {
-        var on = LABELED.indexOf(yr) !== -1 || yr > 2026;
-        node('line', { 'class': 'pm-tick', x1: f(x(yr)), x2: f(x(yr)), y1: RY, y2: RY + (on ? 6 : 3) }, ruler);
-        if (on && NOW - yr > 0.35) node('text', { 'class': 'pm-tick-label', x: f(x(yr)), y: RY + 19, 'text-anchor': 'middle' }, ruler, String(yr));
-      }
-      node('line', { 'class': 'pm-tick', x1: X1, x2: X1, y1: RY - 4, y2: RY + 8 }, ruler);
-      node('text', { 'class': 'pm-tick-label pm-tick-today', x: X1, y: RY + 19, 'text-anchor': 'middle' }, ruler, 'TODAY');
-
-      var links = node('g', { 'class': 'pm-links' }, root);
-      // The study thread: one dotted line of technical learning, from Cornell to MIT.
-      node('path', { 'class': 'pm-line ai is-study pm-thread', d: 'M' + f(x(2012.4)) + ' ' + laneY.ai + 'H' + f(x(2020.1)) }, links);
-      LINKS.forEach(function (p) {
-        var a = byId[p[0]], b = byId[p[1]];
-        node('path', { 'class': 'pm-conn', d: hcurve(x(a.end), y(a), x(b.start), y(b)) }, links);
-      });
-      // MIT carries on into the AI work: a dashed continuation into CocoWireless.
-      node('path', { 'class': 'pm-line ai is-dashed pm-thread', d: hcurve(x(byId.mit.end), y(byId.mit), x(byId.coco.start), y(byId.coco)) }, links);
-      BRANCHES.forEach(function (p) {
-        var a = byId[p[0]], b = byId[p[2]];
-        node('path', { 'class': 'pm-conn', d: hcurve(x(p[1]), y(a), x(b.start), y(b)) }, links);
-      });
-      ROLES.forEach(function (r) {
-        if (r.end === null) node('path', { 'class': 'pm-conv ' + r.stream, d: hcurve(END, y(r), X1 - 11, TY) }, links);
-      });
-
-      var segs = node('g', { 'class': 'pm-segs' }, root);
-      ROLES.forEach(function (r) {
-        var yy = y(r), xs = x(r.start), xe = r.end === null ? END : x(r.end);
-        var d = 'M' + f(xs) + ' ' + yy + 'H' + f(xe);
-        var a = segment(r, segs);
-        node('path', { 'class': 'pm-hit', d: d }, a);
-        node('path', { 'class': lineClass(r), d: d }, a);
-        node('circle', { 'class': 'pm-start ' + r.stream, cx: f(xs), cy: yy, r: 4.5 }, a);
-        if (r.label === 'left') {
-          node('text', { 'class': 'pm-org', x: f(xs - 11), y: yy + 4.5, 'text-anchor': 'end' }, a, r.short || r.org);
-        } else {
-          var above = r.label === 'above';
-          node('text', { 'class': 'pm-org', x: f(xs - 3), y: above ? yy - 25 : yy + 22 }, a, r.short || r.org);
-          node('text', { 'class': 'pm-role', x: f(xs - 3), y: above ? yy - 12 : yy + 35 }, a, r.roleShort || r.role);
-        }
-      });
-
-      var td = todayMark(root, X1, TY);
-      node('path', { 'class': 'pm-ghost', d: 'M' + (X1 + 80) + ' ' + (TY - 8) + 'H' + (X1 + 112) }, td);
-      node('circle', { 'class': 'pm-ghost-ring', cx: X1 + 118, cy: TY - 8, r: 4.5 }, td);
-    }
-
-    /* The tall map: the same lanes as columns, time running down to today, and every
-       role labelled in one readable column on the right. Drawn at the real width in px. */
-    function drawTall(root, W) {
-      var s = W < 340 ? 0.82 : 1;
-      var RX = 38;
-      var C = {};
-      C.health = RX + 16 * s;
-      C.ag = C.health + 22 * s;
-      C.ai = C.ag + 34 * s;
-      C.sim = C.ai - 19 * s;
-      C.coco = C.ai - 12 * s;
-      C.edi = C.ai + 12 * s;
-      var XL = C.edi + 22 * s;
-      function cx(r) { return f(C[r.id] || C[r.stream]); }
-
-      // Legend in place of lane labels; it wraps if the screen is narrow.
-      var legend = node('g', { 'class': 'pm-legend' }, root);
-      var lx = 4, ly = 10;
-      LANES.forEach(function (l) {
-        var dot = node('circle', { 'class': 'pm-lane-dot ' + l[0], cx: lx, cy: ly, r: 4 }, legend);
-        var t = node('text', { 'class': 'pm-lane-label', x: lx + 10, y: ly + 3.5 }, legend, l[1]);
-        var w = t.getComputedTextLength();
-        if (lx > 4 && lx + 10 + w > W) {
-          lx = 4; ly += 20;
-          dot.setAttribute('cx', lx); dot.setAttribute('cy', ly);
-          t.setAttribute('x', lx + 10); t.setAttribute('y', ly + 3.5);
-        }
-        lx += 10 + w + 18;
-      });
-      var yTop = ly + 34;
-
-      // Labels sit at their role's start, nudged down only as far as needed to clear
-      // the one above. The ruler grows until no label has to move far.
-      var order = ROLES.slice().sort(function (a, b) { return a.start - b.start || ROLES.indexOf(a) - ROLES.indexOf(b); });
-      var GAP = 36, LIFT = 6.5, BLOCK = 30;
-      function layout(ht) {
-        var tops = {}, prev = -Infinity, push = 0;
-        order.forEach(function (r) {
-          var want = ht * u(r.start) - LIFT;
-          var top = Math.max(want, prev + GAP);
-          push = Math.max(push, top - want);
-          tops[r.id] = top;
-          prev = top;
-        });
-        return { tops: tops, bottom: prev + BLOCK, push: push };
-      }
-      var HT = 460, L = layout(HT);
-      while (HT < 640 && (L.bottom > HT || L.push > 26)) { HT += 20; L = layout(HT); }
-      function y(yr) { return yTop + HT * u(yr); }
-      var yBot = yTop + HT;
-      var END = y(NOW - 0.5);
-      var xT = f((C.health + C.edi) / 2), yT = f(yBot + 28);
-
-      var slices = node('g', { 'class': 'pm-slices' }, root);
-      SLICES.forEach(function (yr) {
-        node('ellipse', { 'class': 'pm-slice', cx: xT, cy: f(y(yr)), rx: f((C.edi - C.health) / 2 + 14), ry: 7 }, slices);
-      });
-
-      var lanes = node('g', { 'class': 'pm-lanes' }, root);
-      LANES.forEach(function (l) {
-        node('line', { 'class': 'pm-lane', x1: f(C[l[0]]), x2: f(C[l[0]]), y1: yTop - 10, y2: f(END) }, lanes);
-      });
-
-      var ruler = node('g', { 'class': 'pm-ruler' }, root);
-      node('line', { 'class': 'pm-axis', x1: RX, x2: RX, y1: yTop - 4, y2: f(yBot) }, ruler);
-      for (var yr = 2008; yr <= Math.floor(NOW); yr++) {
-        var on = LABELED.indexOf(yr) !== -1 || yr > 2026;
-        node('line', { 'class': 'pm-tick', x1: RX, x2: RX - (on ? 6 : 3), y1: f(y(yr)), y2: f(y(yr)) }, ruler);
-        if (on && NOW - yr > 0.35) node('text', { 'class': 'pm-tick-label', x: RX - 9, y: f(y(yr) + 3.5), 'text-anchor': 'end' }, ruler, String(yr));
-      }
-      node('line', { 'class': 'pm-tick', x1: RX - 8, x2: RX + 4, y1: f(yBot), y2: f(yBot) }, ruler);
-      node('text', { 'class': 'pm-tick-label pm-tick-today', x: RX - 11, y: f(yBot + 3.5), 'text-anchor': 'end' }, ruler, 'NOW');
-
-      var links = node('g', { 'class': 'pm-links' }, root);
-      node('path', { 'class': 'pm-line ai is-study pm-thread', d: 'M' + f(C.ai) + ' ' + f(y(2012.4)) + 'V' + f(y(2020.1)) }, links);
-      LINKS.forEach(function (p) {
-        var a = byId[p[0]], b = byId[p[1]];
-        node('path', { 'class': 'pm-conn', d: vcurve(cx(a), y(a.end), cx(b), y(b.start)) }, links);
-      });
-      node('path', { 'class': 'pm-line ai is-dashed pm-thread', d: vcurve(cx(byId.mit), y(byId.mit.end), cx(byId.coco), y(byId.coco.start)) }, links);
-      BRANCHES.forEach(function (p) {
-        var a = byId[p[0]], b = byId[p[2]];
-        node('path', { 'class': 'pm-conn', d: vcurve(cx(a), y(p[1]), cx(b), y(b.start)) }, links);
-      });
-      ROLES.forEach(function (r) {
-        if (r.end === null) node('path', { 'class': 'pm-conv ' + r.stream, d: vcurve(cx(r), END, xT, yT - 11) }, links);
-      });
-
-      // Leaders from each role's start to its label, kept under the lines.
-      var leaders = node('g', { 'class': 'pm-leaders' }, root);
-      ROLES.forEach(function (r) {
-        node('path', { 'class': 'pm-leader', 'data-id': r.id, d: hcurve(cx(r) + 6, y(r.start), XL - 6, yTop + L.tops[r.id] + 7) }, leaders);
-      });
-
-      var segs = node('g', { 'class': 'pm-segs' }, root);
-      ROLES.forEach(function (r) {
-        var xx = cx(r), ys = y(r.start), ye = r.end === null ? END : y(r.end);
-        var d = 'M' + xx + ' ' + f(ys) + 'V' + f(ye);
-        var top = yTop + L.tops[r.id];
-        var a = segment(r, segs);
-        node('rect', { 'class': 'pm-hitbox', x: f(XL - 6), y: f(top - 3), width: f(W - XL + 6), height: BLOCK + 6 }, a);
-        node('path', { 'class': 'pm-hit', d: d }, a);
-        node('path', { 'class': lineClass(r), d: d }, a);
-        node('circle', { 'class': 'pm-start ' + r.stream, cx: xx, cy: f(ys), r: 4.5 }, a);
-        node('text', { 'class': 'pm-org', x: f(XL), y: f(top + 11) }, a, r.vShort || r.short || r.org);
-        node('text', { 'class': 'pm-role', x: f(XL), y: f(top + 25) }, a, r.vRole || r.roleShort || r.role);
-      });
-
-      var td = todayMark(root, xT, yT);
-      node('path', { 'class': 'pm-ghost', d: 'M' + xT + ' ' + f(yT + 22) + 'V' + f(yT + 44) }, td);
-      node('circle', { 'class': 'pm-ghost-ring', cx: xT, cy: f(yT + 50), r: 4.5 }, td);
-      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + f(yT + 60));
-    }
-
-    // Draw for the space available; redraw only when that changes.
-    var mode = null, drawnAt = 0;
-    function render(force) {
-      var w = Math.round(scroller.clientWidth);
-      if (!w) return;
-      var next = w < TALL_BELOW ? 'tall' : 'wide';
-      var at = next === 'tall' ? Math.min(w, TALL_MAX) : 0;
-      if (!force && next === mode && at === drawnAt) return;
-      deactivate();
-      mode = next;
-      drawnAt = at;
-      fig.classList.toggle('is-tall', mode === 'tall');
-      var old = svg.querySelector('.pm-root');
-      if (old) svg.removeChild(old);
-      var root = node('g', { 'class': 'pm-root' }, svg);
-      if (mode === 'tall') drawTall(root, at); else drawWide(root);
-    }
+    var td = node('g', { 'class': 'pm-today' }, svg);
+    node('circle', { 'class': 'pm-today-ring', cx: X1, cy: TY, r: 10 }, td);
+    node('circle', { 'class': 'pm-today-disc', cx: X1, cy: TY, r: 4.2 }, td);
+    [[0, -1], [0, 1], [-1, 0], [1, 0]].forEach(function (v) {
+      node('line', { 'class': 'pm-today-tick', x1: X1 + v[0] * 13, y1: TY + v[1] * 13, x2: X1 + v[0] * 18, y2: TY + v[1] * 18 }, td);
+    });
+    node('text', { 'class': 'pm-today-label', x: X1 + 25, y: TY - 2 }, td, 'Today');
+    var stamp = today.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).toUpperCase();
+    node('text', { 'class': 'pm-today-date', x: X1 + 26, y: TY + 13 }, td, stamp);
+    node('path', { 'class': 'pm-ghost', d: 'M' + (X1 + 80) + ' ' + (TY - 8) + 'H' + (X1 + 112) }, td);
+    node('circle', { 'class': 'pm-ghost-ring', cx: X1 + 118, cy: TY - 8, r: 4.5 }, td);
 
     // Interaction. A mouse hovers for details and clicks through to the role.
-    // A tap shows the details and a link instead, so a stray tap never sends you
-    // down the page.
+    // A tap shows the details with a link instead, and swiping the map never
+    // opens them, so a stray touch doesn't send you down the page.
     var active = null, pinned = false, tipFor = '', lastPointer = 'mouse';
     function segOf(el) { return el && el.closest ? el.closest('.pm-seg') : null; }
     function fillTip(r) {
@@ -365,38 +208,25 @@
     }
     function placeTip(evt) {
       var fr = fig.getBoundingClientRect();
-      var tw = tip.offsetWidth, th = tip.offsetHeight;
-      var left, top;
-      var mouse = evt && evt.pointerType === 'mouse';
-      if (mode === 'tall' && !mouse) {
-        // Under the role's label, or above it near the bottom of the map.
-        var ob = active.querySelector('.pm-org').getBoundingClientRect();
-        var rb = active.querySelector('.pm-role').getBoundingClientRect();
-        left = ob.left - fr.left - 2;
-        top = rb.bottom - fr.top + 8;
-        if (top + th > fr.height) top = ob.top - fr.top - th - 8;
+      var px, py;
+      if (evt && typeof evt.clientX === 'number' && evt.clientX > 0) {
+        px = evt.clientX - fr.left; py = evt.clientY - fr.top;
       } else {
-        var px, py;
-        if (mouse) {
-          px = evt.clientX - fr.left; py = evt.clientY - fr.top;
-        } else {
-          var br = active.querySelector('.pm-line').getBoundingClientRect();
-          px = br.left - fr.left + 12; py = br.top - fr.top;
-        }
-        left = px + 16; top = py - th - 14;
-        if (left + tw > fr.width - 4) left = Math.max(4, px - tw - 16);
-        if (top < 0) top = py + 20;
+        var br = active.querySelector('.pm-line').getBoundingClientRect();
+        px = Math.max(0, br.left - fr.left) + 12; py = br.top - fr.top;
       }
-      tip.style.left = Math.max(0, Math.min(left, fr.width - tw)) + 'px';
+      var tw = tip.offsetWidth, th = tip.offsetHeight;
+      var left = px + 16, top = py - th - 14;
+      if (left + tw > fr.width - 4) left = Math.max(4, px - tw - 16);
+      if (top < 0) top = py + 20;
+      tip.style.left = left + 'px';
       tip.style.top = top + 'px';
     }
     function activate(seg, evt, pin) {
       if (active !== seg) {
-        clearHighlight();
+        if (active) active.classList.remove('is-active');
         active = seg;
-        var id = seg.getAttribute('data-id');
         seg.classList.add('is-active');
-        Array.prototype.forEach.call(svg.querySelectorAll('.pm-leader[data-id="' + id + '"]'), function (l) { l.classList.add('is-active'); });
         fig.classList.add('has-active');
       }
       pinned = !!pin;
@@ -409,13 +239,10 @@
       tip.hidden = false;
       placeTip(evt);
     }
-    function clearHighlight() {
-      Array.prototype.forEach.call(svg.querySelectorAll('.is-active'), function (el) { el.classList.remove('is-active'); });
-      fig.classList.remove('has-active');
-    }
     function deactivate() {
       if (!active) return;
-      clearHighlight();
+      active.classList.remove('is-active');
+      fig.classList.remove('has-active');
       active = null;
       pinned = false;
       tipFor = '';
@@ -442,25 +269,18 @@
       e.preventDefault();
       // detail is 0 for a keyboard Enter, which should go straight to the role.
       if (e.detail !== 0 && lastPointer !== 'mouse') {
-        if (pinned && active === seg) deactivate(); else activate(seg, null, true);
+        if (pinned && active === seg) deactivate(); else activate(seg, e, true);
         return;
       }
       deactivate();
       var r = byId[seg.getAttribute('data-id')];
       goToRole(r.target || r.id);
     });
+    // Swiping the map or touching anywhere else closes a tapped role's details.
+    scroller.addEventListener('scroll', function () { if (pinned) deactivate(); }, { passive: true });
     document.addEventListener('pointerdown', function (e) {
       if (pinned && !fig.contains(e.target)) deactivate();
     });
-
-    render();
-    var resizeTimer;
-    window.addEventListener('resize', function () {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(function () { render(); }, 120);
-    });
-    // The legend is measured, so measure again once the web fonts arrive.
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (mode === 'tall') render(true); });
   })();
 
   /* ---------- Fig. 2: the GPS video ---------- */

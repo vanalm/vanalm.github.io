@@ -447,9 +447,7 @@ button { font: inherit; }
 .pathmap__cap { margin: 0; max-width: 64em; font-size: .94rem; color: var(--ink-2); }
 .pathmap__scroll { margin-top: 8px; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: var(--rule-2) transparent; }
 .pathmap__svg { width: 100%; min-width: 900px; height: auto; overflow: visible; }
-/* Below 900px the script draws the map tall, at its real width in px. */
-.pathmap.is-tall .pathmap__scroll { margin-top: 18px; overflow: visible; }
-.pathmap.is-tall .pathmap__svg { min-width: 0; max-width: 600px; }
+.pathmap__hint { display: none; margin: 6px 0 0; font-family: var(--font-mono); font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); text-align: right; }
 .hint-touch { display: none; }
 @media (hover: none) {
   .hint-hover { display: none; }
@@ -485,6 +483,7 @@ button { font: inherit; }
 }
 @media (max-width: 900px) {
   .pathmap__head { grid-template-columns: minmax(0, 1fr); }
+  .pathmap__hint { display: block; }
 }
 
 .pm-slice { fill: var(--ink); opacity: .03; }
@@ -533,14 +532,6 @@ button { font: inherit; }
 .pm-seg:hover .pm-line, .pm-seg:focus-visible .pm-line, .pm-seg.is-active .pm-line { stroke-width: 8; }
 .pathmap.has-active .pm-seg:not(.is-active) { opacity: .28; }
 .pathmap.has-active .pm-conn, .pathmap.has-active .pm-conv { opacity: .2; }
-/* Tall map only */
-.pm-hitbox { fill: transparent; }
-.pm-leader { fill: none; stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 1 3; opacity: .75; transition: opacity .25s; }
-.pathmap.has-active .pm-leader:not(.is-active) { opacity: .15; }
-.pathmap.is-tall .pm-hit { stroke-width: 12; }
-.pathmap.is-tall .pm-org { font-size: 13px; }
-.pathmap.is-tall .pm-role { font-size: 11.5px; }
-.pathmap.is-tall .pm-lane-label { font-size: 10px; letter-spacing: .1em; }
 
 /* ---------- Stats ---------- */
 .stats { border-top: 1px solid var(--rule-2); border-bottom: 1px solid var(--rule-2); }
