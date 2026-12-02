@@ -895,7 +895,6 @@ button.card__media:focus-visible { outline-offset: -3px; }
 .art-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; fill: var(--ink-3); }
 .art-plot { stroke: var(--card); stroke-width: 2; }
 .art-page { fill: var(--card); stroke: var(--ink); stroke-width: 1.2; }
-.art-check { fill: none; stroke: var(--ag); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .art-flow rect { fill: var(--card); stroke: var(--ink); stroke-width: 1.1; }
 .art-flow-label { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .06em; fill: var(--ink); }
 .art-hub { fill: var(--card); stroke: var(--accent); stroke-width: 2; }
