@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Off the map · Jacob van Almelo</title>
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    .lost { min-height: 100vh; display: grid; align-content: center; padding: 48px 0; }
+    .lost svg { width: 120px; height: 120px; margin-bottom: 28px; color: var(--ink); }
+    .lost h1 { font-family: var(--font-display); font-size: clamp(2.6rem, 1.4rem + 5vw, 5rem); font-weight: 370; line-height: 1.02; letter-spacing: -.024em; font-variation-settings: "opsz" 144, "SOFT" 35; margin-bottom: .35em; }
+    .lost h1 em { color: var(--accent-ink); }
+    .lost p { max-width: 34em; color: var(--ink-2); }
+  </style>
+</head>
+<body>
+  <main class="lost">
+    <div class="wrap">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="22" fill="none" stroke="currentColor" stroke-width="3"/>
+        <circle cx="60" cy="60" r="9" fill="var(--accent)" style="fill: var(--accent)"/>
+        <path d="M60 18v14M60 88v14M18 60h14M88 60h14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        <path d="M96 30h18" stroke="currentColor" stroke-width="2" stroke-dasharray="3 5" opacity=".5"/>
+      </svg>
+      <p class="kicker">404 · No route to this page</p>
+      <h1>You’re <em>off the map</em>.</h1>
+      <p>This page doesn’t exist, or it moved. The way back is short.</p>
+      <p><a class="btn btn--ink" href="/">Back to the front page</a></p>
+    </div>
+  </main>
+</body>
+</html>

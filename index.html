@@ -1,671 +1,845 @@
-<!DOCTYPE HTML>
-<!--
-	Dimension by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-
+<!doctype html>
+<html lang="en">
 <head>
-    <!-- Basic SEO -->
-    <title>Jacob van Almelo - AI/ML Engineer, Entrepreneur, AWS Expert</title>
-    <meta name="description"
-        content="Jacob van Almelo - Entrepreneur and AI/ML Engineer with expertise in AI Agents, Deep Learning, and AWS. Showcasing professional experience and projects.">
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jacob van Almelo · Engineering leader, AI &amp; data systems · Maui</title>
+  <meta name="description" content="Jacob van Almelo builds AI and data systems for global health, research and startups, and invented GPS, a patent-pending map of goals. Engineer and team lead based in Makawao, Maui.">
+  <link rel="canonical" href="https://vanalm.github.io/">
+  <meta name="author" content="Jacob van Almelo">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4f1e9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0f0e" media="(prefers-color-scheme: dark)">
 
-    <!-- Canonical URL -->
-    <link rel="canonical" href="https://vanalm.github.io" />
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://vanalm.github.io/">
+  <meta property="og:title" content="Jacob van Almelo · Engineering leader, AI & data systems">
+  <meta property="og:description" content="I build the systems that carry everyday work toward the mission: AI for global health, research and startups, and GPS, a patent-pending map of goals.">
+  <meta property="og:image" content="https://vanalm.github.io/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Jacob van Almelo · Engineering leader, AI & data systems">
+  <meta name="twitter:description" content="AI for global health, research and startups, and GPS, a patent-pending map of goals. Makawao, Maui.">
+  <meta name="twitter:image" content="https://vanalm.github.io/assets/og.jpg">
 
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="assets/site.css">
 
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="assets/css/main.css" />
-    <noscript>
-        <link rel="stylesheet" href="assets/css/noscript.css" />
-    </noscript>
-
-    <!-- Social Media Optimization (Open Graph & Twitter Cards) -->
-    <meta property="og:title" content="Jacob van Almelo - AI/ML Engineer, Entrepreneur">
-    <meta property="og:description"
-        content="Entrepreneur and AI/ML Engineer specializing in AI Agents, Deep Learning, and AWS.">
-    <meta property="og:image" content="https://yourdomain.com/path-to-image.jpg"> <!-- Replace with your image URL -->
-    <meta property="og:url" content="https://vanalm.github.io">
-    <meta property="og:type" content="website">
-
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Jacob van Almelo - AI/ML Engineer, Entrepreneur">
-    <meta name="twitter:description" content="Specializing in AI Agents, Deep Learning, and AWS.">
-    <meta name="twitter:image" content="https://yourdomain.com/path-to-image.jpg"> <!-- Replace with your image URL -->
-
-    <!-- Performance Enhancements: Preload and Async CSS -->
-    <link rel="preload" href="assets/css/main.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript>
-        <link rel="stylesheet" href="assets/css/main.css">
-    </noscript>
+  <script>
+    /* Apply a saved theme before first paint, so the page never flashes the wrong one. */
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Jacob van Almelo",
+    "alternateName": "Jake van Almelo",
+    "url": "https://vanalm.github.io/",
+    "image": "https://vanalm.github.io/assets/img/photo/headshot.webp",
+    "jobTitle": "Engineering leader, AI and data systems",
+    "address": { "@type": "PostalAddress", "addressLocality": "Makawao", "addressRegion": "HI", "addressCountry": "US" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Cornell University" },
+    "knowsLanguage": ["en", "es", "zh"],
+    "knowsAbout": ["Artificial intelligence", "Machine learning", "LLM applications", "Data systems", "Global health", "Neuroscience", "Agriculture", "Engineering leadership"],
+    "sameAs": ["https://www.linkedin.com/in/jpvanalmelo", "https://github.com/vanalm"]
+  }
+  </script>
+  <script src="assets/site.js" defer></script>
 </head>
 
-<body class="is-preload">
+<body>
+  <a class="skip" href="#main">Skip to content</a>
 
-    <!-- Wrapper -->
-    <div id="wrapper">
+  <!-- ============ Masthead ============ -->
+  <header class="masthead" id="top">
+    <div class="wrap masthead__inner">
+      <a class="brand" href="#top" aria-label="Jacob van Almelo, back to top">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/>
+          <circle class="brand__dot" cx="16" cy="16" r="4"/>
+          <path d="M16 1.5v5M16 25.5v5M1.5 16h5M25.5 16h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="brand__name">Jacob van Almelo</span>
+      </a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#now">Now</a>
+        <a href="#gps">GPS</a>
+        <a href="#work">Work</a>
+        <a href="#lab">Lab</a>
+        <a href="#path">Path</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="masthead__tools">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </button>
+        <a class="btn btn--small btn--ink masthead__cta" href="#contact">Get in touch</a>
+      </div>
+    </div>
+  </header>
 
-        <!-- Header -->
-        <header id="header">
-            <div class="content" style="border: none;">
-                <div class="inner">
-                    <h1>Jacob van Almelo</h1>
-                </div>
+  <main id="main">
+
+    <!-- ============ Hero ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <p class="dateline">
+          <span>Engineering leader <i>·</i> AI &amp; data systems <i>·</i> Inventor</span>
+          <span>Makawao, Maui <i>·</i> <time datetime="2026-12">December 2026</time></span>
+        </p>
+
+        <div class="hero__grid">
+          <div class="hero__copy">
+            <h1 class="hero__title" id="hero-title">I build the systems that carry everyday work toward <em>the&nbsp;mission</em>.</h1>
+            <p class="lede">For more than a decade I’ve worked inside clinics, farms, neuroscience labs and AI teams, doing the same job underneath each one: learning how a team really works, then designing the digital, mechanical and human systems that move it toward its goals. Today I lead engineering on AI products for global health, research and startups, and I’m building <a href="#gps">GPS</a>, a patent-pending map of goals that keeps a day’s work congruent with the long game.</p>
+            <div class="hero__actions">
+              <a class="btn btn--ink" href="#work">See the work</a>
+              <a class="btn" href="#gps">What I’m building</a>
+              <button class="btn btn--ghost" type="button" data-print>Résumé <span class="btn__note">print / PDF</span></button>
             </div>
-            <nav>
-                <ul>
-                    <li><a href="#About_Me">About Me</a></li>
-                    <li><a href="#Projects">Projects</a></li>
-                    <li><a href="#Agriculture">Agriculture</a></li>
-                    <!-- <li><a href="#AIML">AI/ML</a></li> -->
-                    <li><a href="#Other_Projects">Other Projects</a></li>
-                    <!-- <li><a href="#Wishlist">Wishlist</a></li> -->
-                    <!-- <li><a href="#Writing">Writing</a></li> -->
-                    <li><a href="#contact">Contact</a></li>
-                    <!--<li><a href="#elements">Elements</a></li>-->
-                </ul>
-            </nav>
-        </header>
+          </div>
 
-        <!-- Main -->
-        <div id="main">
-            <!-- About Me -->
-            <article id="About_Me">
-                <h2 class="major">About Me</h2>
-                <span class="image main"><img src="images/jake.png" alt="" /></span>
-                <p>
-                    Based on Maui, I’m driven by the art and science of bringing ideas into reality. I love the process of defining the aperture of focus on a project: starting with a high-level objective and translating it into clear system design, milestones, and execution.
-                </p>
-                <p>
-                    Connect with me on <a href="https://www.linkedin.com/in/jpvanalmelo" target="_blank">LinkedIn</a>
-                    and
-                    explore my old <a href="https://www.f6s.com/jacob-van-almelo" target="_blank">F6S page</a>.
-                </p>
-
-                <h3>Some Recent Impactful Books:</h3>
-                <ul>
-                    <li><strong><a href="https://www.amazon.com/dp/B07DKN7DG2/?bestFormat=true&k=this%20is%20marketing%20seth%20godin" target="_blank"> This Is Marketing: You Can't Be Seen Until You Learn to See</a>- Seth Godin </strong>
-                    This book was inspiring and I recommend it to everyone. To me it was a manifesto for human connection and for empathy driven innovation. 
-                    </li><br>
-                    <li><strong> <a href="https://www.amazon.com/Getting-Past-Negotiating-Difficult-Situations/dp/0553371312/" target="_blank">Getting Past No: Negotiating in Difficult Situations</a></strong>- William Ury. If I'm honest, I started this book because I 
-                        heard it referenced by <a href="https://tim.blog/ target="_blank"">Tim Ferriss</a> and I liked the idea of being a smarter negotiator. I got more value than expected: another reminder that leading with empathy is the most effective route forward in any situation. This book was packed with maybe 75:25 practical tools to philosophy. </li><br>
-                    <li><strong>Complexity: The Emerging Science at the Edge of Order and Chaos</strong>, M. Mitchell
-                        Waldrop - This was absolutely inspiring to read, and I had to constantly remind myself that
-                        it was published in 1992! I finished this book feeling hungry for discovery and creating, and
-                        inspired by the roots of the AI field that I love so much. It also inspired a new curiousity in
-                        economics...</li><br>
-                    <li><strong>Build: An Unorthodox Guide to Making Things Worth Making</strong>, Tony Fadell
-                        This book is full of invaluable insights into the journey of entrepreneurship.
-                    </li><br>
-                    <li><strong>The Lean Startup</strong> by Eric Ries - This was eye opening for me. What we are driven to build and what we want are not always lined up. This book is a guide to aligning daily activities to end goals </li><br>
-                    <li><strong>Drive: The Surprising Truth About What Motivates Us</strong>, Daniel H. Pink. I listened to this one, and gained some reinforcing insights about what motivates and demovitates me and the people I work with.</li><br>
-                </ul>
-                <h3>Some All Time Formative Books</h3>
-                <ul>
-                    <li><strong>Principles of Neural Science</strong>, Kandel, Schwartz, Jessel, Siegelbaum, Hudspeth
-                    </li>
-                    <li><strong>Principles</strong>, Ray Dalio</li>
-                    <li><strong>Skin in the Game</strong>, Nassim Nicholas Taleb</li>
-                    <li><strong>Range</strong>, David Epstein</li>
-                    <li><strong>The Fear & Anxiety Solution</strong> - by Friedemann Schaub</li>
-                    <li><strong>Biology and Human Behavior: The Neurological Origins of Individuality</strong>, Robert
-                        Sapolski</li>
-                    <li><strong>Phantoms in the Brain: Probing the Mysteries of the Human Mind</strong>, Sandra
-                        Blakeslee and V. S. Ramachandran</li>
-                    <li><strong>Introduction to Probability</strong>, Dimitri Bertsekas and John Tsitsiklis</li>
-                    <li><strong>The Checklist Manifesto</strong>, Atul Gawande</li>
-                    <li><strong>See No Stranger</strong>, Valarie Kaur</li>
-                    <li>and on and on... </li>
-                </ul>
-
-
-            </article>
-
-            <!-- Projects -->
-            <article id="Projects">
-                <h2 class="major">Projects</h2>
-
-                <div class="project-row">
-                    <span class="image logo project-logo"><img src="images/logos/tbdlabs-icon.svg" alt="The Blue Dot Labs logo" /></span>
-                    <div class="project-body">
-                        <h3>The Blue Dot Labs</h3>
-                        <p class="role-meta"><strong>Senior Engineer</strong> &mdash; <a href="https://theblue.earth" target="_blank" rel="noopener noreferrer">theblue.earth</a></p>
-                        <p>
-                            At TheBlueDotLabs, I work with the team to design and ship a diversity of agent-based AI systems in production. 
-                        </p>
-                    </div>
-                </div>
-                
-
-                <hr />
-                <div class="project-row">
-                    <span class="image logo project-logo"><img src="images/logos/meta-logo.svg" alt="Meta logo" /></span>
-                    <div class="project-body">
-                        <h3>Meta</h3>
-                        <p class="role-meta"><strong>Lead Software Engineer (Consultant)</strong></p>
-                        <p>
-                            Lead experimental design and process for AI data collection and analysis project.
-                        </p>
-                    </div>
-                </div>
-                <hr />
-                <div class="project-row">
-                    <span class="image logo project-logo"><img src="images/logos/cosmic_graphmodel3.png" alt="EDI Holdings logo" /></span>
-                    <div class="project-body">
-                        <h3>EDI Holdings LLC</h3>
-                        <p class="role-meta"><strong>Co-Founder &amp; Inventor</strong> &mdash; <a href="https://ediholdings.llc" target="_blank" rel="noopener noreferrer">theblue.earth</a></p>
-                        <p>
-                            Co-founded EDI Holdings LLC with two other entrepreneurs to develop and commercialize a novel AI technology and system architecture that I invented. We have filed a provisional patent, have built working prototypes, and are focusing on market discovery and validation. 
-                        </p>
-                    </div>
-                </div>
-
-                <hr />
-                <div class="project-row">
-                    <span class="image logo project-logo"><img src="images/logos/maxfoundation-logo.png" alt="Max Foundation logo" /></span>
-                    <div class="project-body">
-                        <h3>The Max Foundation</h3>
-                        <p class="role-meta"><strong>AI Engineer (Consultant)</strong> &mdash; <a href="https://maxfoundation.org" target="_blank" rel="noopener noreferrer">maxfoundation.org</a></p>
-                        <p>
-                            Design and maintain a production SQL-LLM powered forecasting and data analysis tool that answers nuanced, high-complexity questions about The Max Foundation’s global operations, programs, and logistics.
-                        </p>
-
-                    </div>
-                </div>
-
-                <hr />
-
-
-
-                <div class="project-row">
-                    <span class="image logo project-logo"><img src="images/logos/reflekta-logo.svg" alt="Reflekta logo" /></span>
-                    <div class="project-body">
-                        <h3>Reflekta.ai</h3>
-                        <p class="role-meta"><strong>Senior AI Engineer (Consultant)</strong> &mdash; <a href="https://reflekta.ai" target="_blank" rel="noopener noreferrer">reflekta.ai</a></p>
-                        <p>
-                            Contributed to design and delivery of agent-based AI systems in production. Led the design and implementation of dynamic memory architectures, enabling long-term context retention and adaptive behavior across sessions.
-                        </p>
-
-                    </div>
-                </div>
-                <hr />
-                <div class="project-row">
-                    <span class="image logo project-logo"><img src="images/logos/crickit-logo.svg" alt="Crickit logo" /></span>
-                    <div class="project-body">
-                        <h3>Crickit</h3>
-                        <p class="role-meta"><strong>Founding Engineer / AI Infrastructure Lead (Consultant)</strong> &mdash; <a href="https://crickit.ai" target="_blank" rel="noopener noreferrer">crickit.ai</a></p>
-                        <p>
-                            Joined Crickit at inception and was a primary engineer for the end-to-end technical build.
-                        </p>
-                        <p>
-                            Built the initial application on a team of 4, integrated Stripe for payments and subscriptions, and developed supporting tooling including Chrome extensions and Tampermonkey scripts to accelerate early user workflows. Planned and executed Agile sprints, working closely with product owners.
-                        </p>
-                    </div>
-                </div>
-
-
-                <!-- <hr />
-
-                <h3>Rapid AI Demos &amp; Prototypes</h3>
-                <p class="role-meta"><strong>AI Engineer / Solutions Builder (Consultant)</strong></p>
-                <p>
-                    Built and delivered a large volume of high-impact AI demos, often on very short notice (hours to days), to support client sales, fundraising, and technical validation.
-                </p>
-                <p><strong>Examples include:</strong></p>
-                <ul>
-                    <li>Advanced RAG systems over private, messy, and structured datasets</li>
-                    <li>PDF ingestion, parsing, and automated template-filling pipelines</li>
-                    <li>Tool-calling and MCP servers for agent-based workflows</li>
-                    <li>Custom agents built on OpenAI’s Responses API, integrating external tools and APIs</li>
-                    <li>Experimental systems combining retrieval, memory, reasoning, and automation</li>
-                </ul>
-                <p>
-                    These demos were frequently used to secure buy-in from stakeholders, validate feasibility, and accelerate downstream product development.
-                </p>
-
-                <hr /> -->
-                 <hr />
-                <div class="project-row">
-                    <span class="image logo project-logo"><img src="images/COCOWireless-Transparent.png" alt="CocoWireless logo" /></span>
-                    <div class="project-body">
-                        <h3>CocoWireless</h3>
-                        <p class="role-meta"><strong>Founder</strong> &mdash; <a href="https://cocowireless.org" target="_blank" rel="noopener noreferrer">cocowireless.org</a></p>
-                        <p>
-                            Founded an early LLM-powered SMS chatbot providing surf conditions and weather updates, as well as fire updates for Maui, Hawaii during the fires of Aug, 2023.
-                        </p>
-                    </div>
-                </div>
-
-                <hr />
-                <div class="project-row">
-                    <span class="image logo project-logo"><img src="images/logos/agent-driven-development.svg" alt="Agent-driven development practices" /></span>
-                    <div class="project-body">
-                        <h3>Agent-Driven Development Practices</h3>
-
-                        <p>
-                            Continuously co-develop and disseminate latest best practices for agent-driven development across startups, nonprofits, and client projects.
-                        </p>
-                    </div>
-                </div>
-                <hr />
-                <div class="project-row">
-                    <span class="image logo project-logo"><img src="images/SMS-Ai-Email.jpg" alt="Etxt.ai" /></span>
-                    <div class="project-body">
-                        <h3>Etxt.ai</h3>
-                        <p class="role-meta"><strong>Founder</strong> &mdash; <a href="https://etxt.ai" target="_blank" rel="noopener noreferrer">etxt.ai</a></p>
-                        <p>
-                            Built Etxt.ai, an SMS-based system for automating responses to business inquiries for small business owners.
-                            The MVP was deployed with a google ads campaign yielding 1.1% CTR
-                        </p>
-                    </div>
-                </div>
-
-                <hr />
-
-                <h3>Maui Farm and Home</h3>
-                <p class="role-meta"><strong>Founder</strong></p>
-                <span class="image main"><img src="images/mfh_image.png" alt="" /></span>
-                <p>
-                    MFH began as a custom building and repair business, and grew into a digital services provider, connecting small business owners with the resources they need to improve. MFH provides high-level business consulting, custom data and software solutions, including AI system and tool consulting, and still every once in a while, some occasional hammer swinging... 
-
-               
-            </article>
-
-            <!-- Agriculture -->
-            <article id="Agriculture">
-                <h2 class="major">Agriculture</h2>
-                <iframe
-                    class="sim-embed"
-                    src="uniformity_simulation/"
-                    title="Crop Water Dynamics Simulation (Uniformity)"
-                    loading="lazy"
-                    referrerpolicy="no-referrer"
-                ></iframe>
-                <p>
-                    Prefer full-screen?
-                    <a href="uniformity_simulation/" target="_blank" rel="noopener noreferrer">Open the simulation in a new tab</a>.
-                </p>
-            </article>
-
-            <!-- <p </p> -->
-
-
-
-
-            <!-- AI/ML -->
-            <article id="AIML">
-                <h2 class="major">AI & ML</h2>
-                <span class="image main"><img src="images/AIML_image.png" alt="" /></span>
-                <p>
-                    
-                    <li><a href="https://colab.research.google.com/drive/1iVnrDZzz2UiP2p2z_X9JD8JkIP4ajXxk">LSTM for
-                            Waveheight Prediction</a></li>
-                                <li><a href="https://github.com/vanalm/churnrate_ml">Churn Rate Analysis</a>
-                                    generator</a>
-                                </li>
-                                <li><a
-                                    href="https://colab.research.google.com/drive/1J4zE1LuhelyGJymQkl4Pq1Y8LA9vweEm#scrollTo=aefncN59AzqV">CNN
-                                    for Sentiment Classification</a></li>
-                                    
-                                    <!-- <li><a href="https://github.com/vanalm/deep_stocks">Deep Learning for Algotrading </a></li> -->
-                                    <li><a href="https://colab.research.google.com/drive/1MUJmfAj_E7y1unSXsmsbpaJ9xuZPy4r3">LSTM for
-                                        Household Power Consumption</a></li>
-                                        <li><a href="https://colab.research.google.com/drive/1m6ha4YdCQnGToiBnyOQZvI4om9NZTDi0">SLM: CNNLSTM
-                                            Generative Language Model</a></li>
-
-
-                </p>
-            </article>
-
-
-
-                       </article>
-            <article id="Other_Projects">
-                <h2 class="major">A Few Old Random Projects</h2>
-                <span class="image main"><img src="images/other_projects.png" alt="" /></span>
-                <ul style="list-style: none; padding: 0; text-align: center;">
-                    <!-- <li><a href="https://github.com/vanalm/uniformity_model.git">Modeling Substrate Crop Water Dynamics</a></li> -->
-                    <!-- <li><a href="">Uniformity Simulation</a></li> -->
-                    <li><a href="https://github.com/vanalm/water_balance/blob/main/README.md">The Water Balance</a></li>
-                    <!-- <li><a href="https://github.com/vanalm/task_mapper">Graph Wielding Agent</a></li> -->
-                    <!-- <li><a href="https://github.com/vanalm/resume-parser">PDF Email Parser</a></li> -->
-                    <li><a href="https://github.com/vanalm/smartbuoy">LoRaWAN Smart Buoy</a></li>
-                    <!-- <li><a href="https://github.com/vanalm/qr4all-backend">No-Strings QR Code Generator</a></li> -->
-                </ul>
-                <!-- Popup for Image -->
-                <div id="imagePopup" class="modal">
-                    <span class="close"
-                        onclick="document.getElementById('imagePopup').style.display='none'">&times;</span>
-                    <img class="modal-content" id="img01">
-                    <div id="caption"></div>
-                </div>
-            </article>
-
-            <!-- Wishlist -->
-            <!-- <article id="Wishlist">
-                <h2 class="major">Wishlist</h2>
-                <span class="image main"><img src="images/pic03.jpg" alt="" /></span>
-                <p>
-                    <li>Application to Application internet</li>
-                    <li>Continuous Crop Conveyor</li>
-                    <li>Autonomous Sailing Surf Buoys</li>
-                    <li>Wave Classifier by Photographs</li>
-                    <li>Plant Stage Predictor</li>
-                    <li>Mind Mirror</li>
-                </p>
-            </article> -->
-            <!-- Writing
-            <article id="Writing">
-                <h2 class="major">Writing</h2>
-                <span class="image main"><img src="images/pic03.jpg" alt="" /></span>
-                <p>
-                    <li>knowledge</li>
-                    <li>poetry</li>
-                    <li>Other</li>
-                </p>
-            </article> -->
-
-            <!-- Contact -->
-            <article id="contact">
-                <h2 class="major">Contact</h2>
-                <p>Want to get in touch? Send me an email or connect with me on LinkedIn.</p>
-                <ul class="actions">
-                    <li><a href="mailto:your-email@example.com?subject=Hello%20from%20your%20website" class="button primary icon solid fa-envelope">Send Email</a></li>
-                    <li><a href="https://www.linkedin.com/in/jpvanalmelo" target="_blank" rel="noopener noreferrer" class="button icon brands fa-linkedin">LinkedIn</a></li>
-                </ul>
-                <ul class="icons">
-                    <li><a href="https://www.linkedin.com/in/jpvanalmelo" target="_blank" class="icon brands fa-linkedin"><span class="label">LinkedIn</span></a></li>
-                    <li><a href="https://github.com/vanalm" target="_blank" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
-                </ul>
-            </article>
-
-            <!-- Elements -->
-            <article id="elements">
-                <h2 class="major">Elements</h2>
-
-                <section>
-                    <h3 class="major">Text</h3>
-                    <p>This is <b>bold</b> and this is <strong>strong</strong>. This is <i>italic</i> and
-                        this
-                        is
-                        <em>emphasized</em>.
-                        This is <sup>superscript</sup> text and this is <sub>subscript</sub> text.
-                        This is <u>underlined</u> and this is code: <code>for (;;) { ... }</code>. Finally,
-                        <a href="#">this is a link</a>.
-                    </p>
-                    <hr />
-                    <h2>Heading Level 2</h2>
-                    <h3>Heading Level 3</h3>
-                    <h4>Heading Level 4</h4>
-                    <h5>Heading Level 5</h5>
-                    <h6>Heading Level 6</h6>
-                    <hr />
-                    <h4>Blockquote</h4>
-                    <blockquote>Fringilla nisl. Donec accumsan interdum nisi, quis tincidunt felis sagittis
-                        eget
-                        tempus
-                        euismod. Vestibulum ante ipsum primis in faucibus vestibulum. Blandit adipiscing eu
-                        felis
-                        iaculis volutpat ac adipiscing accumsan faucibus. Vestibulum ante ipsum primis in
-                        faucibus
-                        lorem
-                        ipsum dolor sit amet nullam adipiscing eu felis.</blockquote>
-                    <h4>Preformatted</h4>
-                    <pre><code>i = 0;
-
-while (!deck.isInOrder()) {
-    print 'Iteration ' + i;
-    deck.shuffle();
-    i++;
-}
-
-print 'It took ' + i + ' iterations to sort the deck.';</code></pre>
-                </section>
-
-                <section>
-                    <h3 class="major">Lists</h3>
-
-                    <h4>Unordered</h4>
-                    <ul>
-                        <li>Dolor pulvinar etiam.</li>
-                        <li>Sagittis adipiscing.</li>
-                        <li>Felis enim feugiat.</li>
-                    </ul>
-
-                    <h4>Alternate</h4>
-                    <ul class="alt">
-                        <li>Dolor pulvinar etiam.</li>
-                        <li>Sagittis adipiscing.</li>
-                        <li>Felis enim feugiat.</li>
-                    </ul>
-
-                    <h4>Ordered</h4>
-                    <ol>
-                        <li>Dolor pulvinar etiam.</li>
-                        <li>Etiam vel felis viverra.</li>
-                        <li>Felis enim feugiat.</li>
-                        <li>Dolor pulvinar etiam.</li>
-                        <li>Etiam vel felis lorem.</li>
-                        <li>Felis enim et feugiat.</li>
-                    </ol>
-                    <h4>Icons</h4>
-                    <ul class="icons">
-                        <li><a href="#" class="icon brands fa-twitter"><span class="label">Twitter</span></a>
-                        </li>
-                        <li><a href="#" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a>
-                        </li>
-                        <li><a href="#" class="icon brands fa-instagram"><span class="label">Instagram</span></a>
-                        </li>
-                        <li><a href="#" class="icon brands fa-github"><span class="label">Github</span></a>
-                        </li>
-                    </ul>
-
-                    <h4>Actions</h4>
-                    <ul class="actions">
-                        <li><a href="#" class="button primary">Default</a></li>
-                        <li><a href="#" class="button">Default</a></li>
-                    </ul>
-                    <ul class="actions stacked">
-                        <li><a href="#" class="button primary">Default</a></li>
-                        <li><a href="#" class="button">Default</a></li>
-                    </ul>
-                </section>
-
-                <section>
-                    <h3 class="major">Table</h3>
-                    <h4>Default</h4>
-                    <div class="table-wrapper">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Name</th>
-                                    <th>Description</th>
-                                    <th>Price</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>Item One</td>
-                                    <td>Ante turpis integer aliquet porttitor.</td>
-                                    <td>29.99</td>
-                                </tr>
-                                <tr>
-                                    <td>Item Two</td>
-                                    <td>Vis ac commodo adipiscing arcu aliquet.</td>
-                                    <td>19.99</td>
-                                </tr>
-                                <tr>
-                                    <td>Item Three</td>
-                                    <td> Morbi faucibus arcu accumsan lorem.</td>
-                                    <td>29.99</td>
-                                </tr>
-                                <tr>
-                                    <td>Item Four</td>
-                                    <td>Vitae integer tempus condimentum.</td>
-                                    <td>19.99</td>
-                                </tr>
-                                <tr>
-                                    <td>Item Five</td>
-                                    <td>Ante turpis integer aliquet porttitor.</td>
-                                    <td>29.99</td>
-                                </tr>
-                            </tbody>
-                            <tfoot>
-                                <tr>
-                                    <td colspan="2"></td>
-                                    <td>100.00</td>
-                                </tr>
-                            </tfoot>
-                        </table>
-                    </div>
-
-                    <h4>Alternate</h4>
-                    <div class="table-wrapper">
-                        <table class="alt">
-                            <thead>
-                                <tr>
-                                    <th>Name</th>
-                                    <th>Description</th>
-                                    <th>Price</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>Item One</td>
-                                    <td>Ante turpis integer aliquet porttitor.</td>
-                                    <td>29.99</td>
-                                </tr>
-                                <tr>
-                                    <td>Item Two</td>
-                                    <td>Vis ac commodo adipiscing arcu aliquet.</td>
-                                    <td>19.99</td>
-                                </tr>
-                                <tr>
-                                    <td>Item Three</td>
-                                    <td> Morbi faucibus arcu accumsan lorem.</td>
-                                    <td>29.99</td>
-                                </tr>
-                                <tr>
-                                    <td>Item Four</td>
-                                    <td>Vitae integer tempus condimentum.</td>
-                                    <td>19.99</td>
-                                </tr>
-                                <tr>
-                                    <td>Item Five</td>
-                                    <td>Ante turpis integer aliquet porttitor.</td>
-                                    <td>29.99</td>
-                                </tr>
-                            </tbody>
-                            <tfoot>
-                                <tr>
-                                    <td colspan="2"></td>
-                                    <td>100.00</td>
-                                </tr>
-                            </tfoot>
-                        </table>
-                    </div>
-                </section>
-
-                <section>
-                    <h3 class="major">Buttons</h3>
-                    <ul class="actions">
-                        <li><a href="#" class="button primary">Primary</a></li>
-                        <li><a href="#" class="button">Default</a></li>
-                    </ul>
-                    <ul class="actions">
-                        <li><a href="#" class="button">Default</a></li>
-                        <li><a href="#" class="button small">Small</a></li>
-                    </ul>
-                    <ul class="actions">
-                        <li><a href="#" class="button primary icon solid fa-download">Icon</a></li>
-                        <li><a href="#" class="button icon solid fa-download">Icon</a></li>
-                    </ul>
-                    <ul class="actions">
-                        <li><span class="button primary disabled">Disabled</span></li>
-                        <li><span class="button disabled">Disabled</span></li>
-                    </ul>
-                </section>
-
-                <section>
-                    <h3 class="major">Form</h3>
-                    <form method="post" action="#">
-                        <div class="fields">
-                            <div class="field half">
-                                <label for="demo-name">Name</label>
-                                <input type="text" name="demo-name" id="demo-name" value="" placeholder="Jane Doe" />
-                            </div>
-                            <div class="field half">
-                                <label for="demo-email">Email</label>
-                                <input type="email" name="demo-email" id="demo-email" value=""
-                                    placeholder="jane@untitled.tld" />
-                            </div>
-                            <div class="field">
-                                <label for="demo-category">Category</label>
-                                <select name="demo-category" id="demo-category">
-                                    <option value="">-</option>
-                                    <option value="1">Manufacturing</option>
-                                    <option value="1">Shipping</option>
-                                    <option value="1">Administration</option>
-                                    <option value="1">Human Resources</option>
-                                </select>
-                            </div>
-                            <div class="field half">
-                                <input type="radio" id="demo-priority-low" name="demo-priority" checked>
-                                <label for="demo-priority-low">Low</label>
-                            </div>
-                            <div class="field half">
-                                <input type="radio" id="demo-priority-high" name="demo-priority">
-                                <label for="demo-priority-high">High</label>
-                            </div>
-                            <div class="field half">
-                                <input type="checkbox" id="demo-copy" name="demo-copy">
-                                <label for="demo-copy">Email me a copy</label>
-                            </div>
-                            <div class="field half">
-                                <input type="checkbox" id="demo-human" name="demo-human" checked>
-                                <label for="demo-human">Not a robot</label>
-                            </div>
-                            <div class="field">
-                                <label for="demo-message">Message</label>
-                                <textarea name="demo-message" id="demo-message" placeholder="Enter your message"
-                                    rows="6"></textarea>
-                            </div>
-                        </div>
-                        <ul class="actions">
-                            <li><input type="submit" value="Send Message" class="primary" /></li>
-                            <li><input type="reset" value="Reset" /></li>
-                        </ul>
-                    </form>
-                </section>
-
-            </article>
-
+          <aside class="byline" aria-label="At a glance">
+            <figure class="byline__figure">
+              <img class="byline__photo" src="assets/img/photo/headshot.webp" width="442" height="544" alt="Portrait of Jacob van Almelo">
+              <figcaption class="byline__cap">Jacob “Jake” van Almelo</figcaption>
+            </figure>
+            <dl class="facts">
+              <div><dt>Now</dt><dd>Data Solutions consultant, The Max Foundation</dd></div>
+              <div><dt>Building</dt><dd>GPS, with EDI Holdings</dd></div>
+              <div><dt>Trained</dt><dd>B.S. Plant Sciences, Cornell ’12</dd></div>
+              <div><dt>Speaks</dt><dd>English, Español, 中文 (learning)</dd></div>
+            </dl>
+          </aside>
         </div>
 
-        <!-- Footer -->
-        <footer id="footer">
-            <!-- <p class="copyright">&copy; Jake. original template: <a href="https://html5up.net">HTML5 UP</a>.</p> -->
-        </footer>
+        <figure class="pathmap" id="pathmap" data-reveal>
+          <div class="pathmap__head">
+            <p class="kicker">Fig. 1 <i>·</i> The path so far</p>
+            <p class="pathmap__cap">Drawn the way GPS draws a plan: three streams of work braided across nineteen years, converging on today. Recent years get more room, as on GPS’s ruler. Hover or tap a segment.</p>
+          </div>
+          <div class="pathmap__scroll" tabindex="0" aria-label="Career map, scrollable">
+            <svg class="pathmap__svg" id="pathmap-svg" viewBox="0 0 1200 336" aria-labelledby="pathmap-title pathmap-desc">
+              <title id="pathmap-title">Career map, 2007 to today</title>
+              <desc id="pathmap-desc">Three lanes: health and neuroscience, agriculture and land, AI and software. From Cornell plant sciences (2007–2012) to Cayuga Medical Center (2013–2014), Southland Sod Farms (2014–2016), the LFMS Group at Harvard and McLean Hospital (2017–2020), MIT coursework (2020), Maui Farm and Home (2021–today), CocoWireless (2023–today), the Laureate Institute for Brain Research (2024–today), The Blue Dot and The Max Foundation (2025–today), and EDI Holdings, building GPS (2025–today).</desc>
+            </svg>
+          </div>
+          <p class="pathmap__hint" aria-hidden="true">Swipe to explore →</p>
+          <div class="pathmap__tip" role="status" aria-live="polite" hidden></div>
+        </figure>
+      </div>
+    </section>
 
+    <!-- ============ By the numbers ============ -->
+    <section class="stats" aria-label="By the numbers">
+      <div class="wrap stats__row">
+        <div class="stat" data-reveal><p class="stat__num">16+</p><p class="stat__label">AI products and prototypes I’ve led engineering on at The Blue Dot</p></div>
+        <div class="stat" data-reveal><p class="stat__num">19<span>mo</span></p><p class="stat__label">with The Max Foundation’s Data Solutions team, and counting</p></div>
+        <div class="stat" data-reveal><p class="stat__num">50+</p><p class="stat__label">people on the hydroponic berry operation I managed in California</p></div>
+        <div class="stat" data-reveal><p class="stat__num">~350</p><p class="stat__label">attendees at the Hawaiʻi AI Workforce Readiness Symposium, where I presented and joined a panel</p></div>
+      </div>
+    </section>
+
+    <!-- ============ 01 Now ============ -->
+    <section class="section" id="now" aria-labelledby="now-title">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="section__num">01</p>
+          <h2 class="section__title" id="now-title">Now</h2>
+          <p class="section__note">What I’m working on, December 2026</p>
+        </header>
+
+        <div class="now-grid">
+          <article class="now-item" data-reveal>
+            <p class="now-item__meta"><span class="dot dot--health"></span>Global health <i>·</i> since Apr 2025</p>
+            <h3 class="now-item__title">The Max Foundation</h3>
+            <p class="now-item__role">Consultant, Data Solutions</p>
+            <p>I lead engineering on a production analytics and forecasting copilot and a six-language physician portal for a global nonprofit that expands access to cancer treatment.</p>
+            <a class="now-item__link" href="https://maxfoundation.org" target="_blank" rel="noopener">maxfoundation.org <span aria-hidden="true">↗</span></a>
+          </article>
+
+          <article class="now-item" data-reveal>
+            <p class="now-item__meta"><span class="dot dot--ai"></span>Invention <i>·</i> since 2025</p>
+            <h3 class="now-item__title">GPS <span class="thin">at EDI Holdings</span></h3>
+            <p class="now-item__role">Co-founder &amp; inventor</p>
+            <p>I invented and built a patent-pending AI memory system that keeps a live map of goals across time horizons. It’s in pre-alpha, working inside Claude.</p>
+            <a class="now-item__link" href="https://goalpositioning.com" target="_blank" rel="noopener">goalpositioning.com <span aria-hidden="true">↗</span></a>
+          </article>
+
+          <article class="now-item" data-reveal>
+            <p class="now-item__meta"><span class="dot dot--health"></span>Neuroscience <i>·</i> since 2024</p>
+            <h3 class="now-item__title">Laureate Institute for Brain Research</h3>
+            <p class="now-item__role">Consultant</p>
+            <p>I help neuroscientists and engineers in Tulsa distill priorities and automate research workflows, and I manage the modernization of a legacy real-time fMRI system.</p>
+            <a class="now-item__link" href="https://www.laureateinstitute.org" target="_blank" rel="noopener">laureateinstitute.org <span aria-hidden="true">↗</span></a>
+          </article>
+
+          <article class="now-item" data-reveal>
+            <p class="now-item__meta"><span class="dot dot--ai"></span>AI studio <i>·</i> since Jan 2025</p>
+            <h3 class="now-item__title">The Blue Dot</h3>
+            <p class="now-item__role">Consultant, engineering lead</p>
+            <p>At a Maui AI studio, I lead engineering from scoping and architecture through Agile delivery, across health, research, nonprofit and business clients, and mentor newer engineers.</p>
+            <a class="now-item__link" href="https://www.tbdlabs.ai" target="_blank" rel="noopener">tbdlabs.ai <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 02 GPS ============ -->
+    <section class="section section--tint" id="gps" aria-labelledby="gps-title">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="section__num">02</p>
+          <h2 class="section__title" id="gps-title">GPS, the Goal Positioning System</h2>
+          <p class="section__note">EDI Holdings <i>·</i> patent pending <i>·</i> pre&#8209;alpha</p>
+        </header>
+
+        <div class="gps-grid">
+          <div class="gps-copy" data-reveal>
+            <p class="lede lede--tight">One live picture of everything you’re carrying.</p>
+            <p>Most tools store tasks. GPS stores the map: every goal, the tasks that connect it to today, and the time horizons in between. I invented it and built it, and it’s now a patent-pending AI memory system running in pre-alpha. Connected to Claude, it keeps the map current as you talk. Say “orient me” and it answers with what deserves your attention next, and why.</p>
+            <ul class="gps-points">
+              <li><strong>A map, not a list.</strong> Goals, the tasks that link them and the horizons between them, updated in conversation.</li>
+              <li><strong>Orientation on demand.</strong> The most urgent unblocked work surfaces first, with the reason.</li>
+              <li><strong>Memory that persists.</strong> No re-explaining your situation: the map carries across clients and sessions.</li>
+            </ul>
+            <dl class="specs">
+              <div><dt>Role</dt><dd>Co-founder &amp; inventor, with two founding partners</dd></div>
+              <div><dt>Status</dt><dd>Pre-alpha; provisional patent filed</dd></div>
+              <div><dt>Stack</dt><dd>Python · FastAPI · MCP · React · TypeScript · three.js</dd></div>
+            </dl>
+            <a class="btn btn--ink" href="https://goalpositioning.com" target="_blank" rel="noopener">Visit goalpositioning.com <span aria-hidden="true">↗</span></a>
+          </div>
+
+          <figure class="plate gps-media" data-reveal>
+            <div class="plate__frame">
+              <video class="gps-video" id="gps-video" muted loop playsinline preload="none"
+                     poster="assets/media/gps-map-light-poster.webp"
+                     data-light="assets/media/gps-map-light.mp4" data-dark="assets/media/gps-map-dark.mp4"
+                     data-poster-light="assets/media/gps-map-light-poster.webp" data-poster-dark="assets/media/gps-map-dark-poster.webp"
+                     width="1280" height="686" aria-label="The GPS 3D map turning slowly in its Editorial look"></video>
+              <button class="plate__pause" type="button" id="gps-video-toggle" aria-label="Pause animation">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M5 3.5v9M11 3.5v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="i-play" d="M5.5 3.5 12 8l-6.5 4.5Z" fill="currentColor"/></svg>
+              </button>
+            </div>
+            <figcaption><span class="kicker">Fig. 2</span> The 3D map in its Editorial look. Plans flow from today (left) toward outcomes (right) through translucent time slices; the red line is today’s critical path and red rings are overdue. Shown on GPS’s example map, where every goal is invented.</figcaption>
+          </figure>
+        </div>
+
+        <div class="looks" data-reveal>
+          <div class="looks__head">
+            <p class="kicker">Fig. 3 <i>·</i> One map, three looks</p>
+            <div class="seg" role="tablist" aria-label="Map look">
+              <button class="seg__btn" role="tab" type="button" aria-selected="true" aria-controls="look-panel" data-look="editorial">Editorial</button>
+              <button class="seg__btn" role="tab" type="button" aria-selected="false" aria-controls="look-panel" data-look="drafting" tabindex="-1">Drafting</button>
+              <button class="seg__btn" role="tab" type="button" aria-selected="false" aria-controls="look-panel" data-look="scifi" tabindex="-1">Sci-fi</button>
+            </div>
+          </div>
+          <figure class="window" id="look-panel" role="tabpanel">
+            <div class="window__bar" aria-hidden="true"><span></span><span></span><span></span><b>GPS <i>·</i> 3D map <i>·</i> example</b></div>
+            <img class="window__img" id="look-img" src="assets/img/gps/ui-editorial-light.webp" width="2000" height="1250" loading="lazy" alt="The GPS 3D map in its Editorial look, with the look and theme switches in the side panel">
+            <figcaption class="looks__note" id="look-note">Editorial: an information graphic. Heavier lines, outcomes named large, time read off translucent slices and a ruler.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 03 Work ============ -->
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="section__num">03</p>
+          <h2 class="section__title" id="work-title">Selected work</h2>
+          <p class="section__note">Client names withheld where The Blue Dot’s own case studies withhold them</p>
+        </header>
+
+        <ol class="work-list">
+          <li class="case" id="case-copilot" data-reveal>
+            <p class="case__num">01</p>
+            <div class="case__body">
+              <h3 class="case__title">An analytics copilot for global cancer-medicine access</h3>
+              <p class="case__client">The Max Foundation <i>·</i> Data Solutions</p>
+              <p>Program, supply and logistics staff ask questions in plain language. The copilot writes and runs SQL against the operational database, calls the forecasting services, analyzes results in Python and returns charts and downloadable tables. Role-aware access keeps person-level data with the people allowed to see it, behind Microsoft sign-in; an MCP server gives Microsoft Copilot agents aggregate-only access; and a regression suite of real staff questions gates every release.</p>
+            </div>
+            <dl class="case__meta">
+              <div><dt>Role</dt><dd>Lead engineer</dd></div>
+              <div><dt>When</dt><dd>2025–now</dd></div>
+              <div><dt>Stack</dt><dd>Python, FastAPI, OpenAI Responses API, Azure SQL, Microsoft Entra ID, MCP, AWS</dd></div>
+            </dl>
+          </li>
+
+          <li class="case" id="case-portal" data-reveal>
+            <p class="case__num">02</p>
+            <div class="case__body">
+              <h3 class="case__title">A physician portal in six languages</h3>
+              <p class="case__client">The Max Foundation</p>
+              <p>A portal where physicians manage patient-access programs, CML monitoring, supply orders and reapprovals, in six languages including right-to-left Arabic. Infrastructure is defined in code, with end-to-end tests in Playwright.</p>
+            </div>
+            <dl class="case__meta">
+              <div><dt>Role</dt><dd>Main author</dd></div>
+              <div><dt>When</dt><dd>2026</dd></div>
+              <div><dt>Stack</dt><dd>React, TypeScript, Vite, React Query, Azure Static Web Apps, Terraform, Playwright</dd></div>
+            </dl>
+          </li>
+
+          <li class="case" id="case-eval" data-reveal>
+            <p class="case__num">03</p>
+            <div class="case__body">
+              <h3 class="case__title">Judging AI video coaching against human instructors</h3>
+              <p class="case__client">A global technology research team <i>·</i> via The Blue Dot</p>
+              <p>A research pipeline that transcribes instructional videos, finds the moments learners ask for help, cuts them into clips, has candidate models answer, and uses Gemini as a judge to compare each answer with what a human instructor said: thousands of question clips across several model conditions, with a dashboard for the researchers. I also led the experimental design and process for the data collection and analysis behind it.</p>
+            </div>
+            <dl class="case__meta">
+              <div><dt>Role</dt><dd>Lead engineer</dd></div>
+              <div><dt>When</dt><dd>Dec 2025–Mar 2026</dd></div>
+              <div><dt>Stack</dt><dd>Python, FastAPI, React, FFmpeg, Deepgram, Gemini, Google Cloud Run</dd></div>
+            </dl>
+          </li>
+
+          <li class="case" id="case-variance" data-reveal>
+            <p class="case__num">04</p>
+            <div class="case__body">
+              <h3 class="case__title">An inventory-variance agent for a restaurant group</h3>
+              <p class="case__client">A multi-location restaurant group <i>·</i> via The Blue Dot</p>
+              <p>Regional managers ask why food costs drifted and get answers straight from the live inventory system, inside Microsoft Teams. Built on Copilot Studio and Power Platform connectors with Databricks ingestion; now in pilot with the regional managers.</p>
+            </div>
+            <dl class="case__meta">
+              <div><dt>Role</dt><dd>Owner</dd></div>
+              <div><dt>When</dt><dd>2026</dd></div>
+              <div><dt>Stack</dt><dd>Copilot Studio, Power Platform, Databricks, Microsoft Teams</dd></div>
+            </dl>
+          </li>
+
+          <li class="case" id="case-reflekta" data-reveal>
+            <p class="case__num">05</p>
+            <div class="case__body">
+              <h3 class="case__title">Long-term memory for a biographer agent</h3>
+              <p class="case__client"><a href="https://reflekta.ai" target="_blank" rel="noopener">Reflekta.ai <span aria-hidden="true">↗</span></a></p>
+              <p>Reflekta’s agent interviews families about a loved one. I led the design and implementation of its dynamic memory architecture, so the agent keeps long-term context and adapts across sessions, and built much of the LangGraph agent itself.</p>
+            </div>
+            <dl class="case__meta">
+              <div><dt>Role</dt><dd>Senior AI engineer, consultant</dd></div>
+              <div><dt>When</dt><dd>2025–2026</dd></div>
+              <div><dt>Stack</dt><dd>Python, LangGraph, LLM APIs</dd></div>
+            </dl>
+          </li>
+
+          <li class="case" id="case-crickit" data-reveal>
+            <p class="case__num">06</p>
+            <div class="case__body">
+              <h3 class="case__title">Founding engineer on a fact-checking startup</h3>
+              <p class="case__client"><a href="https://crickit.ai" target="_blank" rel="noopener">Crickit <span aria-hidden="true">↗</span></a></p>
+              <p>A browser extension that fact-checks YouTube videos with an LLM backend. I joined at inception on a team of four and was a primary engineer on the end-to-end build: the application, Stripe subscriptions, the Chrome extension and early-user tooling. I planned and ran Agile sprints with the product owners.</p>
+            </div>
+            <dl class="case__meta">
+              <div><dt>Role</dt><dd>Founding engineer, AI infrastructure lead</dd></div>
+              <div><dt>When</dt><dd>2025–2026</dd></div>
+              <div><dt>Stack</dt><dd>Python, LLM APIs, Chrome extension, Tampermonkey, Stripe, AWS</dd></div>
+            </dl>
+          </li>
+
+          <li class="case" id="case-agents" data-reveal>
+            <p class="case__num">07</p>
+            <div class="case__body">
+              <h3 class="case__title">Agent-driven development, taught and tooled</h3>
+              <p class="case__client">The Blue Dot and client teams</p>
+              <p>I co-develop and teach practices for building software with AI coding agents across startups, nonprofits and client projects, and built the shared MCP servers our team’s agents use for skills and project tracking.</p>
+            </div>
+            <dl class="case__meta">
+              <div><dt>Role</dt><dd>Practice lead</dd></div>
+              <div><dt>When</dt><dd>Ongoing</dd></div>
+              <div><dt>Stack</dt><dd>Claude Code, MCP (FastMCP), Keycloak, Cloud Run</dd></div>
+            </dl>
+          </li>
+        </ol>
+        <p class="work-foot">Also contributed to a supplier-document assistant for a supplement manufacturer and a pediatric triage assistant. More of The Blue Dot’s outcomes are on its <a href="https://www.tbdlabs.ai/case-studies" target="_blank" rel="noopener">case studies page <span aria-hidden="true">↗</span></a>.</p>
+      </div>
+    </section>
+
+    <!-- ============ 04 Lab ============ -->
+    <section class="section section--tint" id="lab" aria-labelledby="lab-title">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="section__num">04</p>
+          <h2 class="section__title" id="lab-title">The lab</h2>
+          <p class="section__note">Things I build for Maui, for curiosity, and for fun</p>
+        </header>
+
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button class="chip" type="button" aria-pressed="true" data-filter="all">All</button>
+          <button class="chip" type="button" aria-pressed="false" data-filter="ocean">Ocean</button>
+          <button class="chip" type="button" aria-pressed="false" data-filter="land">Land &amp; ag</button>
+          <button class="chip" type="button" aria-pressed="false" data-filter="health">Health &amp; mind</button>
+          <button class="chip" type="button" aria-pressed="false" data-filter="ai">AI &amp; tools</button>
+          <button class="chip" type="button" aria-pressed="false" data-filter="making">Music &amp; making</button>
+        </div>
+
+        <div class="lab-grid" id="lab-grid">
+
+          <article class="card card--wide" data-tags="ocean ai">
+            <a class="card__media" href="https://weather.cocowireless.org" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="assets/img/lab/weather-map.webp" width="1600" height="1000" loading="lazy" alt="">
+            </a>
+            <div class="card__body">
+              <p class="card__kicker"><span class="live">Live</span> Ocean <i>·</i> data platform</p>
+              <h3 class="card__title">CocoWireless WeatherMap</h3>
+              <p>A live map of Hawaiʻi’s wind, rain, radar and buoys, drawing on about 1,100 stations, with my machine-learned swell estimate layered in. Behind it, a data platform pulls NOAA buoys, CDIP wave spectra (it computes its own swell splits), tides, PacIOOS and the Weather Service, and serves them over REST and MCP.</p>
+              <p class="card__links"><a href="https://weather.cocowireless.org" target="_blank" rel="noopener">weather.cocowireless.org <span aria-hidden="true">↗</span></a></p>
+            </div>
+          </article>
+
+          <article class="card card--wide card--figure" data-tags="ocean ai">
+            <div class="card__media card__media--paper">
+              <img src="assets/img/lab/swell-forecast.webp" width="1270" height="873" loading="lazy" alt="Chart of the largest swell of 2024–25 at the Pauwela buoy: observed swell height against the model, the blend and NOAA’s calibrated forecast, 6 and 24 hours ahead">
+            </div>
+            <div class="card__body">
+              <p class="card__kicker"><span class="live">Live</span> Ocean <i>·</i> machine learning</p>
+              <h3 class="card__title">A swell forecast for Maui’s north shore</h3>
+              <p>My 2023 LSTM for the Pauwela buoy, rebuilt in 2026 as an auto-tuned system and judged under a test protocol written before any results existed. On locked 2024–25 test data, blending it with NOAA’s wave model cuts error 15–21% against NOAA’s bias-corrected forecast, about half the error of NOAA’s forecast as published. It now runs every 15 minutes for Pauwela and Hanalei.</p>
+              <p class="card__links"><a href="https://github.com/vanalm/buoy_predict" target="_blank" rel="noopener">The 2023 model on GitHub <span aria-hidden="true">↗</span></a></p>
+            </div>
+          </article>
+
+          <article class="card" data-tags="land">
+            <a class="card__media" href="uniformity_simulation/" tabindex="-1" aria-hidden="true">
+              <img src="assets/img/lab/uniformity.webp" width="1400" height="782" loading="lazy" alt="">
+            </a>
+            <div class="card__body">
+              <p class="card__kicker">Land &amp; ag <i>·</i> interactive</p>
+              <h3 class="card__title">Crop water uniformity</h3>
+              <p>How uneven irrigation lets moisture drift apart across a substrate-grown crop. It began as a MATLAB model fit to a grower’s data; now it runs in the browser as a teaching tool.</p>
+              <p class="card__links"><a href="uniformity_simulation/">Run the simulation <span aria-hidden="true">→</span></a></p>
+            </div>
+          </article>
+
+          <article class="card" data-tags="ocean ai">
+            <div class="card__media card__art art-sms" aria-hidden="true">
+              <p class="sms sms--out">surf</p>
+              <p class="sms sms--in">Pauwela 6.1 ft at 13 s from the NNW, rising. Trades 12–18 mph after 11. Next swell arrives Thursday.</p>
+              <p class="art-note">Illustrative reply</p>
+            </div>
+            <div class="card__body">
+              <p class="card__kicker">Ocean <i>·</i> community</p>
+              <h3 class="card__title">CocoWireless SMS</h3>
+              <p>An early LLM-powered text line for Maui surf reports and swell alerts. During the August 2023 wildfires it carried county fire updates too.</p>
+              <p class="card__links"><a href="https://www.cocowireless.org" target="_blank" rel="noopener">cocowireless.org <span aria-hidden="true">↗</span></a></p>
+            </div>
+          </article>
+
+          <article class="card" data-tags="making">
+            <div class="card__media card__media--swap">
+              <img src="assets/img/lab/sewing-table.webp" width="1400" height="846" loading="lazy" alt="Render of a rolling sewing table with a white top and dark wood panels">
+              <img class="swap" src="assets/img/lab/sewing-table-open.webp" width="1400" height="846" loading="lazy" alt="" aria-hidden="true">
+            </div>
+            <div class="card__body">
+              <p class="card__kicker">Making <i>·</i> CAD in code</p>
+              <h3 class="card__title">A sewing table, written in Python</h3>
+              <p>A rolling sewing table modeled through Fusion 360’s Python API: parametric parts, a cut list and a 28-step illustrated build guide. Hover to slide the doors open.</p>
+            </div>
+          </article>
+
+          <article class="card" data-tags="health">
+            <div class="card__media card__art" aria-hidden="true">
+              <svg viewBox="0 0 320 180" class="art">
+                <path class="art-grid" d="M20 40H300M20 90H300M20 140H300"/>
+                <path class="art-ink art-thin" d="M20 112l14 0 4-30 5 52 5-22h20l4-30 5 52 5-22h20l4-30 5 52 5-22h20l4-30 5 52 5-22h20l4-30 5 52 5-22h20l4-30 5 52 5-22h40"/>
+                <path class="art-accent" d="M20 90c35 0 35-44 70-44s35 88 70 88 35-88 70-88 35 44 70 44"/>
+                <text x="22" y="30" class="art-label">heart rate</text>
+                <text x="300" y="30" class="art-label" text-anchor="end">0.1 Hz · resonance</text>
+              </svg>
+            </div>
+            <div class="card__body">
+              <p class="card__kicker">Health &amp; mind <i>·</i> iOS</p>
+              <h3 class="card__title">PointOnePower</h3>
+              <p>An iPhone app that reads a Polar H10 heart strap and computes heart-rate-variability power at 0.1 Hz in real time, for resonance-breathing biofeedback.</p>
+              <p class="card__links"><a href="https://github.com/vanalm/PointOnePower" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></p>
+            </div>
+          </article>
+
+          <article class="card" data-tags="making">
+            <div class="card__media card__art" aria-hidden="true">
+              <svg viewBox="0 0 320 180" class="art">
+                <path class="art-grid" d="M20 50H300M20 70H300M20 90H300M20 110H300M20 130H300"/>
+                <rect class="art-target" x="44" y="84" width="58" height="12" rx="2"/>
+                <rect class="art-target" x="132" y="64" width="58" height="12" rx="2"/>
+                <rect class="art-target" x="220" y="74" width="70" height="12" rx="2"/>
+                <path class="art-accent" d="M30 112c10-6 14-20 22-22s12 2 20 0 14-2 22-1c10 2 14-18 26-22s20-6 34-5 14 4 26 2 16 10 26 13 18-2 30-2 16 0 26 0"/>
+                <text x="22" y="34" class="art-label">pitch vs. target</text>
+                <text x="300" y="34" class="art-label" text-anchor="end">chose ✓ · landed −8¢</text>
+              </svg>
+            </div>
+            <div class="card__body">
+              <p class="card__kicker">Music &amp; making <i>·</i> web app</p>
+              <h3 class="card__title">Vocal Compass</h3>
+              <p>A singing trainer in the browser. Real-time pitch tracking scores which note you chose separately from how well you landed it, with Nashville-number drills and a chart lab.</p>
+              <p class="card__links"><a href="https://github.com/vanalm/vocal-compass" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></p>
+            </div>
+          </article>
+
+          <article class="card" data-tags="making ai">
+            <div class="card__media card__art art-tab" aria-hidden="true">
+<pre>  G      D/F#    Em7     Cadd9
+e|--3-----2------0-------0----|
+B|--3-----3------3-------3----|
+G|--0-----2------0-------0----|
+D|--0-----0------2-------2----|
+A|--2------------2-------3----|
+E|--3-----2------0------------|</pre>
+            </div>
+            <div class="card__body">
+              <p class="card__kicker">Music &amp; making <i>·</i> Python</p>
+              <h3 class="card__title">Music stack</h3>
+              <p>Turns a recording into chords, tab, sheet music, separated stems and word-synced lyrics, then serves it all in a loop-and-slow-down practice page.</p>
+              <p class="card__links"><a href="https://github.com/vanalm/music" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></p>
+            </div>
+          </article>
+
+          <article class="card" data-tags="making">
+            <a class="card__media" href="https://prudhoebaybrewing.com" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="assets/img/lab/prudhoe-bay.webp" width="1400" height="682" loading="lazy" alt="">
+            </a>
+            <div class="card__body">
+              <p class="card__kicker"><span class="live">Live</span> Making <i>·</i> storefront</p>
+              <h3 class="card__title">Prudhoe Bay Brewing</h3>
+              <p>A merch storefront for the crews of Alaska’s North Slope: cart, sticker lab and dark mode in one static page, shipped to Cloud Run behind Cloudflare with CI/CD.</p>
+              <p class="card__links"><a href="https://prudhoebaybrewing.com" target="_blank" rel="noopener">prudhoebaybrewing.com <span aria-hidden="true">↗</span></a></p>
+            </div>
+          </article>
+
+          <article class="card" data-tags="ai">
+            <a class="card__media" href="https://etxt.ai" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="assets/img/lab/etxt.webp" width="1200" height="750" loading="lazy" alt="">
+            </a>
+            <div class="card__body">
+              <p class="card__kicker"><span class="live">Live</span> AI &amp; tools <i>·</i> SMS</p>
+              <h3 class="card__title">Etxt.ai</h3>
+              <p>An SMS assistant that drafts replies to small-business email inquiries, so an owner can answer from the job site. The MVP launched behind a Google Ads test with a 1.1% click-through rate.</p>
+              <p class="card__links"><a href="https://etxt.ai" target="_blank" rel="noopener">etxt.ai <span aria-hidden="true">↗</span></a></p>
+            </div>
+          </article>
+
+          <article class="card" data-tags="land">
+            <div class="card__media card__art" aria-hidden="true">
+              <svg viewBox="0 0 320 180" class="art art-plots" id="plot-art"></svg>
+            </div>
+            <div class="card__body">
+              <p class="card__kicker">Land &amp; ag <i>·</i> desktop</p>
+              <h3 class="card__title">Field randomizer</h3>
+              <p>Seeded, randomized plot maps for agronomy field trials, exported to Excel so a research crew can take them straight to the field.</p>
+              <p class="card__links"><a href="https://github.com/vanalm/field_randomizer" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></p>
+            </div>
+          </article>
+
+          <article class="card" data-tags="ocean making">
+            <div class="card__media card__art" aria-hidden="true">
+              <svg viewBox="0 0 320 180" class="art">
+                <path class="art-ink art-thin" d="M150 52v-26M150 26l-10 0"/>
+                <path class="art-accent art-thin" d="M164 22a14 14 0 0 1 0 20M172 16a24 24 0 0 1 0 32M180 10a34 34 0 0 1 0 44"/>
+                <path class="art-ink" d="M126 104c0-26 10-52 24-52s24 26 24 52Z"/>
+                <path class="art-ink art-thin" d="M134 82h32M130 94h40"/>
+                <path class="art-ink" d="M10 120c20-10 40-10 60 0s40 10 60 0 40-10 60 0 40 10 60 0 40-10 60 0"/>
+                <path class="art-ink art-thin" d="M10 140c20-8 40-8 60 0s40 8 60 0 40-8 60 0 40 8 60 0 40-8 60 0"/>
+                <text x="22" y="168" class="art-label">IMU · LoRaWAN · STM32</text>
+              </svg>
+            </div>
+            <div class="card__body">
+              <p class="card__kicker">Ocean <i>·</i> hardware</p>
+              <h3 class="card__title">Smart buoy prototype</h3>
+              <p>Firmware for an affordable surf buoy, built with a collaborator: STM32 development, IMU filtering, LoRaWAN telemetry, power and on-board processing.</p>
+            </div>
+          </article>
+
+          <article class="card" data-tags="ai">
+            <div class="card__media card__art art-term" aria-hidden="true">
+<pre><span>$</span> compress   standup.mov   <b>→ standup.mp4</b>
+<span>$</span> transcribe standup.mp4   <b>→ transcript.md</b>
+<span>$</span> notes      transcript.md <b>→ notes.md</b>
+  ✓ decisions  ✓ owners  ✓ follow-ups</pre>
+            </div>
+            <div class="card__body">
+              <p class="card__kicker">AI &amp; tools <i>·</i> macOS</p>
+              <h3 class="card__title">FFmpegWrapper</h3>
+              <p>A small Mac app that compresses screen recordings, transcribes them with Deepgram and drafts meeting notes with an LLM.</p>
+              <p class="card__links"><a href="https://github.com/vanalm/FFmpegWrapper" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></p>
+            </div>
+          </article>
+
+          <article class="card" data-tags="ai">
+            <div class="card__media card__art" aria-hidden="true">
+              <svg viewBox="0 0 320 180" class="art">
+                <path class="art-grid" d="M30 150H300M30 30V150"/>
+                <path class="art-ink art-thin" d="M30 132l22-6 22 4 22-14 22 2 22-18 22 6 22-22 22-4 22 10 22-30 22 8 22-20"/>
+                <path class="art-accent art-thin" d="M30 140l270-90" stroke-dasharray="4 5"/>
+                <text x="34" y="24" class="art-label">complexity</text>
+                <text x="300" y="168" class="art-label" text-anchor="end">commits →</text>
+              </svg>
+            </div>
+            <div class="card__body">
+              <p class="card__kicker">AI &amp; tools <i>·</i> CLI</p>
+              <h3 class="card__title">Complexity tracker</h3>
+              <p>A command-line tool and git hook that charts a codebase’s complexity over time, right in its README.</p>
+              <p class="card__links"><a href="https://github.com/vanalm/complexity-tracker" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></p>
+            </div>
+          </article>
+        </div>
+
+        <div class="notebook" data-reveal>
+          <p class="kicker">From the notebook</p>
+          <ul class="notebook__list">
+            <li><a href="https://colab.research.google.com/drive/1iVnrDZzz2UiP2p2z_X9JD8JkIP4ajXxk" target="_blank" rel="noopener">LSTM for wave-height prediction</a><span>Colab</span></li>
+            <li><a href="https://colab.research.google.com/drive/1J4zE1LuhelyGJymQkl4Pq1Y8LA9vweEm" target="_blank" rel="noopener">CNN for sentiment classification</a><span>Colab</span></li>
+            <li><a href="https://colab.research.google.com/drive/1m6ha4YdCQnGToiBnyOQZvI4om9NZTDi0" target="_blank" rel="noopener">A small CNN-LSTM generative language model</a><span>Colab</span></li>
+            <li><a href="https://colab.research.google.com/drive/1MUJmfAj_E7y1unSXsmsbpaJ9xuZPy4r3" target="_blank" rel="noopener">LSTM for household power consumption</a><span>Colab</span></li>
+            <li><a href="https://github.com/vanalm/churnrate_ml" target="_blank" rel="noopener">Churn-rate analysis</a><span>GitHub</span></li>
+            <li><a href="https://github.com/vanalm/hawaii_housing_legislation" target="_blank" rel="noopener">Hawaiʻi housing and legislation analysis</a><span>GitHub</span></li>
+            <li><a href="https://github.com/vanalm/buildingcodebot_backend" target="_blank" rel="noopener">Building-code assistant for trades workers (RAG)</a><span>GitHub</span></li>
+            <li><a href="https://github.com/vanalm/water_balance" target="_blank" rel="noopener">The water balance</a><span>GitHub</span></li>
+            <li><a href="https://github.com/vanalm/qr4all-frontend" target="_blank" rel="noopener">QR4All, a no-strings QR code generator</a><span>GitHub</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 05 Path ============ -->
+    <section class="section" id="path" aria-labelledby="path-title">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="section__num">05</p>
+          <h2 class="section__title" id="path-title">The path</h2>
+          <p class="section__note">Professional experience, 2013–2026</p>
+        </header>
+
+        <div class="filters filters--tabs" role="tablist" aria-label="Filter experience by stream">
+          <button class="chip" role="tab" type="button" aria-selected="true" data-stream="all">All</button>
+          <button class="chip" role="tab" type="button" aria-selected="false" data-stream="health" tabindex="-1"><span class="dot dot--health"></span>Health &amp; neuroscience</button>
+          <button class="chip" role="tab" type="button" aria-selected="false" data-stream="ag" tabindex="-1"><span class="dot dot--ag"></span>Agriculture &amp; land</button>
+          <button class="chip" role="tab" type="button" aria-selected="false" data-stream="ai" tabindex="-1"><span class="dot dot--ai"></span>AI &amp; software</button>
+        </div>
+
+        <ol class="path-list" id="path-list">
+          <li class="entry" id="role-libr" data-streams="health ai">
+            <p class="entry__when">2024–now</p>
+            <div class="entry__body">
+              <h3 class="entry__org">Laureate Institute for Brain Research <span class="entry__place">Tulsa, OK · remote</span></h3>
+              <p class="entry__role">Consultant</p>
+              <p>Distill team priorities and support neuroscientists and engineering staff through a range of projects; build workflow automations for research, such as a pipeline that refreshes a manuscript’s literature review from PubMed; and manage the modernization of a legacy real-time fMRI system, from mapping its control pipeline into interactive flowcharts to planning its move off the scanner so the scanner can be upgraded.</p>
+            </div>
+          </li>
+          <li class="entry" id="role-edi" data-streams="ai">
+            <p class="entry__when">2025–now</p>
+            <div class="entry__body">
+              <h3 class="entry__org">EDI Holdings LLC <span class="entry__place">Denver, CO · remote</span></h3>
+              <p class="entry__role">Co-founder &amp; inventor</p>
+              <p>Invented and built a patent-pending AI memory system that constructs and maintains a real-time, dynamic map of objectives across time horizons (<a href="#gps">GPS</a>). Shape product strategy with two founding partners.</p>
+            </div>
+          </li>
+          <li class="entry" id="role-max" data-streams="health ai">
+            <p class="entry__when">2025–now</p>
+            <div class="entry__body">
+              <h3 class="entry__org">The Max Foundation <span class="entry__place">Data Solutions · remote</span></h3>
+              <p class="entry__role">Consultant</p>
+              <p>Lead engineering on a production analytics and forecasting copilot and a six-language physician portal for a global nonprofit expanding access to cancer treatment. See <a href="#case-copilot">selected work</a>.</p>
+            </div>
+          </li>
+          <li class="entry" id="role-bluedot" data-streams="ai">
+            <p class="entry__when">2025–now</p>
+            <div class="entry__body">
+              <h3 class="entry__org">The Blue Dot <span class="entry__place">Maui, HI</span></h3>
+              <p class="entry__role">Consultant, engineering lead</p>
+              <p>Led engineering on 16+ end-to-end AI products and prototypes using Agile. Work with a wide range of clients and with interdepartmental teams to find the right solution, contribute to business strategy, scope timelines and lead delivery, mentor new engineers, and use frameworks such as DISC to keep teams thriving.</p>
+            </div>
+          </li>
+          <li class="entry" id="role-coco" data-streams="ai">
+            <p class="entry__when">2023–now</p>
+            <div class="entry__body">
+              <h3 class="entry__org">CocoWireless <span class="entry__place">Maui, HI</span></h3>
+              <p class="entry__role">Founder, principal AI/ML engineer</p>
+              <p>Led strategy and architecture for SMS-based AI apps serving the local community; built custom context-retrieval systems and real-time anomaly detection on live ocean data; designed and deployed deep-learning forecasts that beat operational benchmarks.</p>
+            </div>
+          </li>
+          <li class="entry" id="role-mfh" data-streams="ag">
+            <p class="entry__when">2021–now</p>
+            <div class="entry__body">
+              <h3 class="entry__org">Maui Farm and Home LLC <span class="entry__place">Maui, HI</span></h3>
+              <p class="entry__role">Owner-operator</p>
+              <p>Grew a small building-and-repair business from bookings one week out to nine, and assembled a skilled crew for construction and repair. Designed farm data systems, optimized irrigation, and built irrigation models and teaching tools for classrooms. Today it also provides data and software consulting for small businesses.</p>
+            </div>
+          </li>
+          <li class="entry entry--study" id="role-mit" data-streams="ai">
+            <p class="entry__when">2020–2021</p>
+            <div class="entry__body">
+              <h3 class="entry__org">MIT coursework <span class="entry__place">self-directed</span></h3>
+              <p class="entry__role">Data science, probability and machine learning</p>
+              <p>After our neurostimulation startup wound down, and through the pandemic, I retrained in data science, probability and machine learning through MIT courses while building a business.</p>
+            </div>
+          </li>
+          <li class="entry" id="role-lfms" data-streams="health">
+            <p class="entry__when">2017–2020</p>
+            <div class="entry__body">
+              <h3 class="entry__org">Low Field Magnetic Stimulation Group <span class="entry__place">Harvard · McLean Hospital · Belmont, MA</span></h3>
+              <p class="entry__role">Principal</p>
+              <p>Assembled a startup team to bring a novel neurostimulation modality to market and improve outcomes for people with bipolar disorder and major depression. Bridged the technical team and non-technical stakeholders, and contributed to overall startup strategy.</p>
+            </div>
+          </li>
+          <li class="entry" id="role-southland" data-streams="ag">
+            <p class="entry__when">2014–2016</p>
+            <div class="entry__body">
+              <h3 class="entry__org">Southland Sod Farms <span class="entry__place">Oxnard, CA</span></h3>
+              <p class="entry__role">Production manager</p>
+              <p>Led hydroponic berry operations with five foremen and a staff of 50+, building and maintaining the systems behind a complex business and improving efficiency. Directed R&amp;D on growing practices and collaborated with an international software team on data-driven irrigation software.</p>
+            </div>
+          </li>
+          <li class="entry" id="role-cayuga" data-streams="health">
+            <p class="entry__when">2013–2014</p>
+            <div class="entry__body">
+              <h3 class="entry__org">Cayuga Medical Center <span class="entry__place">Ithaca, NY</span></h3>
+              <p class="entry__role">Clinical assistant, project team leader</p>
+              <p>Created and led a cross-departmental delirium-abatement project team that improved patient care, introduced diagnostic tools and care plans, and collaborated with specialists on clinical research.</p>
+            </div>
+          </li>
+          <li class="entry entry--edu" id="role-cornell" data-streams="ag health">
+            <p class="entry__when">2007–2012</p>
+            <div class="entry__body">
+              <h3 class="entry__org">Cornell University <span class="entry__place">Ithaca, NY</span></h3>
+              <p class="entry__role">Bachelor of Science, Plant Sciences</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="extras">
+          <div class="extras__item">
+            <p class="kicker">Speaking</p>
+            <p>Presenter and panelist, Hawaiʻi AI Workforce Readiness Symposium, 2026 (about 350 attendees).</p>
+          </div>
+          <div class="extras__item">
+            <p class="kicker">Languages</p>
+            <p>English (native), Spanish (fluent), Mandarin (beginner).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 06 How I work ============ -->
+    <section class="section section--tint" id="principles" aria-labelledby="principles-title">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="section__num">06</p>
+          <h2 class="section__title" id="principles-title">How I work</h2>
+          <p class="section__note">Principles I keep coming back to</p>
+        </header>
+
+        <ol class="principles">
+          <li class="principle" data-reveal>
+            <h3>Congruency first</h3>
+            <p>The principle under everything I do: what a team does each day should line up with what it says matters. I design products, workflows and plans to close that gap. It’s also why I built GPS.</p>
+          </li>
+          <li class="principle" data-reveal>
+            <h3>Relationships are the system</h3>
+            <p>In every team I’ve been part of, relationships have shaped not only the product but the workflows that carry everyday actions toward the mission. I learn from the experts in the room first.</p>
+          </li>
+          <li class="principle" data-reveal>
+            <h3>From aperture to execution</h3>
+            <p>Start with the high-level objective, set the aperture of focus, then translate it into system design, milestones and delivery, with timelines people can plan around.</p>
+          </li>
+          <li class="principle" data-reveal>
+            <h3>Decide how you’ll judge it first</h3>
+            <p>Write down how the work will be evaluated before the results come in: a pre-registered test for a forecast, a regression suite of real questions for a copilot.</p>
+          </li>
+          <li class="principle" data-reveal>
+            <h3>Teams that thrive</h3>
+            <p>Agile delivery, DISC-informed communication and steady mentoring, so the people building a system grow along with it.</p>
+          </li>
+        </ol>
+
+        <div class="toolbox" data-reveal>
+          <div class="toolbox__group"><p class="kicker">Build</p><p>Python, FastAPI, SQL, TypeScript, React, Swift and SwiftUI</p></div>
+          <div class="toolbox__group"><p class="kicker">AI</p><p>LLM apps and agents, RAG, MCP servers, evaluation (LLM-as-judge, regression suites), PyTorch, TensorFlow</p></div>
+          <div class="toolbox__group"><p class="kicker">Cloud &amp; data</p><p>AWS, Azure, Google Cloud, Terraform, Postgres, Azure SQL, Databricks</p></div>
+          <div class="toolbox__group"><p class="kicker">Leading</p><p>Agile and Scrum, scoping and roadmaps, stakeholder alignment, mentoring, DISC</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 07 About ============ -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="section__num">07</p>
+          <h2 class="section__title" id="about-title">About</h2>
+          <p class="section__note">Makawao, upcountry Maui</p>
+        </header>
+
+        <div class="about-grid">
+          <figure class="about-photo" data-reveal>
+            <img src="assets/img/photo/jake-upcountry.webp" width="1200" height="1088" loading="lazy" alt="Jake smiling in a cap and sunglasses, carrying a backpack, with Maui’s hills behind him">
+            <figcaption>Upcountry, between projects.</figcaption>
+          </figure>
+          <div class="about-copy" data-reveal>
+            <p class="lede lede--tight">Most people call me Jake.</p>
+            <p>My path runs through plant science at Cornell, a hospital’s delirium-abatement team, a fifty-person hydroponic berry operation, a Harvard-affiliated neurostimulation startup, a construction and farm-services business on Maui and, for the last several years, AI. On paper it looks scattered. Up close it’s one job done in different rooms: understand what a team is trying to do, then build the systems, digital, mechanical and human, that help it get there.</p>
+            <p>The thread through all of it is a motivation to understand, create and connect. Most of my side projects start with something I care about here: the ocean, the land, music, and making things with my hands as well as with code.</p>
+            <div class="about-strip" aria-hidden="true">
+              <img src="assets/img/photo/greenhouse.webp" width="1400" height="1867" loading="lazy" alt="">
+              <img src="assets/img/photo/tool-belt.webp" width="1100" height="1467" loading="lazy" alt="">
+              <img src="assets/img/photo/honu.webp" width="1400" height="1050" loading="lazy" alt="">
+            </div>
+          </div>
+        </div>
+
+        <div class="shelf-wrap" data-reveal>
+          <p class="kicker">Books that shaped how I work</p>
+          <div class="shelf" id="shelf" role="list"></div>
+          <p class="shelf__note" id="shelf-note" aria-live="polite">Pick a spine.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 08 Contact ============ -->
+    <section class="section section--contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="section__num">08</p>
+          <h2 class="section__title" id="contact-title">Contact</h2>
+          <p class="section__note"><span id="clock">Makawao, Hawaiʻi</span></p>
+        </header>
+        <div class="contact">
+          <p class="contact__line">Have a mission that needs a system? <em>Let’s talk.</em></p>
+          <div class="contact__links">
+            <a class="btn btn--ink btn--big" href="mailto:jpvano@gmail.com?subject=Hello%20from%20vanalm.github.io">jpvano@gmail.com</a>
+            <a class="btn btn--big" href="https://www.linkedin.com/in/jpvanalmelo" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+            <a class="btn btn--big" href="https://github.com/vanalm" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p>© <span id="year">2026</span> Jacob van Almelo</p>
+      <p>Set in Fraunces, Geist and Geist Mono. Figures 2 and 3 come from GPS’s 3D map, shown on its invented example. No trackers.</p>
+      <p><a href="#top">Back to top ↑</a></p>
     </div>
+  </footer>
 
-    <!-- BG -->
-    <div id="bg"></div>
-
-    <!-- Scripts -->
-    <script src="assets/js/jquery.min.js"></script>
-    <script src="assets/js/browser.min.js"></script>
-    <script src="assets/js/breakpoints.min.js"></script>
-    <script src="assets/js/util.js"></script>
-    <script src="assets/js/main.js"></script>
-
+  <!-- Print-only header: the page prints as a résumé -->
+  <div class="print-head" aria-hidden="true">
+    <p class="print-head__name">Jacob van Almelo</p>
+    <p class="print-head__line">Engineering leader, AI &amp; data systems · Makawao, Maui, HI · jpvano@gmail.com · linkedin.com/in/jpvanalmelo · github.com/vanalm · vanalm.github.io</p>
+    <p class="print-head__summary">Mission-driven leader and engineer. Lead engineering on AI products for global health, research and startups; inventor of GPS, a patent-pending AI memory system. Background spanning clinical care, hydroponic agriculture, neurostimulation and AI.</p>
+  </div>
 </body>
-
 </html>
