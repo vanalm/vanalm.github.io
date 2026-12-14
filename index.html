@@ -202,17 +202,17 @@
         <div class="gps-grid">
           <div class="gps-copy" data-reveal>
             <p class="lede lede--tight">A GPS for life.</p>
-            <p>Most tools store tasks. GPS stores the map: every goal, the tasks that connect it to today, and the time horizons in between. It’s an AI memory system I invented and built, now patent pending and running in pre-alpha. Like a GPS, it maintains a dynamic map and keeps everyone consistently oriented toward what matters most. It’s MCP-accessible, so it plugs into the assistant you already use: connected to Claude, it keeps the map current as you talk, and “orient me” answers with what deserves your attention next, and why.</p>
+            <p>An AI memory system I invented and built. GPS keeps goals and the tasks that lead to them as a graph, with dates, costs and dependencies, and works out what can start now and what matters most. It’s MCP-accessible: Claude, ChatGPT or any MCP client reads and updates the map in conversation.</p>
             <ul class="gps-points">
-              <li><strong>A map, not a list.</strong> Goals, the tasks that link them and the horizons between them, updated in conversation.</li>
-              <li><strong>Orientation on demand.</strong> The most urgent unblocked work surfaces first, with the reason.</li>
-              <li><strong>Built for teams.</strong> Share goals and team maps, so everyone steers by the same picture.</li>
-              <li><strong>Memory that persists.</strong> No re-explaining your situation: the map carries across clients and sessions.</li>
+              <li><strong>Goals and tasks.</strong> Goals are states; tasks are the steps between them. A task waits for every goal it needs; a goal is reached by any one task.</li>
+              <li><strong>Ranking.</strong> Urgency, projected finish and impact are calculated from the map, the same way every time. No AI model runs on the server.</li>
+              <li><strong>Records.</strong> Decisions, hypotheses and evidence sit under the map, with a log of every change.</li>
+              <li><strong>Teams.</strong> Personal and team maps; a team’s streams of work lead to its mission.</li>
             </ul>
             <dl class="specs">
               <div><dt>Role</dt><dd>Co-founder &amp; inventor, with two founding partners</dd></div>
               <div><dt>Status</dt><dd>Pre-alpha; provisional patent filed</dd></div>
-              <div><dt>Stack</dt><dd>Python · FastAPI · MCP · React · TypeScript · three.js</dd></div>
+              <div><dt>Stack</dt><dd>Python · FastAPI · MCP · NetworkX · PostgreSQL · React · TypeScript · three.js</dd></div>
             </dl>
             <a class="btn btn--ink" href="https://goalpositioning.com" target="_blank" rel="noopener">Visit goalpositioning.com <span aria-hidden="true">↗</span></a>
           </div>
@@ -220,15 +220,15 @@
           <figure class="plate gps-media" data-reveal>
             <div class="plate__frame">
               <video class="gps-video" id="gps-video" muted loop playsinline preload="none"
-                     poster="assets/media/gps-map-light-poster.webp"
-                     data-light="assets/media/gps-map-light.mp4" data-dark="assets/media/gps-map-dark.mp4"
-                     data-poster-light="assets/media/gps-map-light-poster.webp" data-poster-dark="assets/media/gps-map-dark-poster.webp"
-                     width="1280" height="686" aria-label="The GPS 3D map turning slowly in its Editorial look"></video>
+                     poster="assets/media/gps-team-map-light-poster.webp"
+                     data-light="assets/media/gps-team-map-light.mp4" data-dark="assets/media/gps-team-map-dark.mp4"
+                     data-poster-light="assets/media/gps-team-map-light-poster.webp" data-poster-dark="assets/media/gps-team-map-dark-poster.webp"
+                     width="1280" height="686" aria-label="The GPS 3D map of an invented company, turning slowly: six streams of work run from today to the organization’s mission"></video>
               <button class="plate__pause" type="button" id="gps-video-toggle" aria-label="Pause animation">
                 <svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M5 3.5v9M11 3.5v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="i-play" d="M5.5 3.5 12 8l-6.5 4.5Z" fill="currentColor"/></svg>
               </button>
             </div>
-            <figcaption><span class="kicker">Fig. 2</span> The 3D map in its Editorial look. Plans flow from today (left) toward outcomes (right) through translucent time slices; the red line is today’s critical path and red rings are overdue. Shown on GPS’s example map, where every goal is invented.</figcaption>
+            <figcaption><span class="kicker">Fig. 2</span> GPS’s 3D map of an invented company: six streams of work run from today (left) to the organization’s mission (right). Boxes on today’s disc are tasks that can start now; red marks the top-ranked task’s path and anything overdue.</figcaption>
           </figure>
         </div>
 

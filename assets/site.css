@@ -682,6 +682,10 @@ button { font: inherit; }
   gap: clamp(28px, 4.5vw, 60px);
   align-items: start;
 }
+/* Beside the longer copy, the map stays in view while the copy is read. */
+@media (min-width: 901px) {
+  .gps-media { position: sticky; top: calc(var(--header-h) + 28px); }
+}
 .gps-copy p:not([class]) { color: var(--ink-2); }
 .gps-points { display: grid; gap: 12px; margin: 22px 0; padding: 0; list-style: none; }
 .gps-points li { position: relative; padding-left: 24px; color: var(--ink-2); font-size: .98rem; }
